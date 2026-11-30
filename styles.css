@@ -7,7 +7,7 @@
   --mist: #a9b7c5;
   --charcoal: #272a2e;
   --line: rgba(25, 44, 70, 0.18);
-  --serif: "Newsreader", Georgia, serif;
+  --serif: "Cormorant Garamond", Garamond, Georgia, serif;
   --sans: "DM Sans", system-ui, sans-serif;
   --shell: min(1180px, calc(100% - 48px));
 }
@@ -25,14 +25,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .site-header { width: min(1280px, calc(100% - 48px)); height: 90px; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); position: relative; z-index: 20; }
 .brand-group { display: flex; align-items: center; gap: 18px; }
-.brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
-.brand-name { font-size: 1.06rem; font-weight: 700; letter-spacing: .08em; }
-.brand-name strong { color: var(--saffron); }
-.brand-mark { width: 33px; height: 33px; position: relative; display: block; }
-.brand-mark span { position: absolute; border: 1.5px solid var(--ink); border-radius: 50%; }
-.brand-mark span:nth-child(1) { inset: 1px 9px; }
-.brand-mark span:nth-child(2) { inset: 9px 1px; }
-.brand-mark span:nth-child(3) { width: 7px; height: 7px; left: 13px; top: 13px; background: var(--saffron); border-color: var(--saffron); }
+.brand { display: inline-flex; align-items: center; text-decoration: none; color: var(--ink); }
+.brand-logo { display: block; width: 158px; height: 58px; object-fit: contain; object-position: left center; }
 .up-brand { display: inline-flex; align-items: center; padding-left: 18px; border-left: 1px solid var(--line); }
 .up-brand img { display: block; width: 48px; height: 48px; object-fit: contain; }
 .site-nav { display: flex; align-items: center; gap: clamp(18px, 2.2vw, 34px); }
@@ -47,7 +41,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero-copy { grid-column: 1; grid-row: 1; align-self: center; max-width: 760px; }
 .eyebrow { margin: 0 0 22px; color: var(--ink); font-size: .86rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 h1, h2, h3 { margin-top: 0; color: var(--ink); }
-h1, h2 { font-family: var(--serif); font-weight: 500; line-height: .99; letter-spacing: -.035em; }
+h1, h2 { font-family: var(--serif); font-weight: 600; line-height: .94; letter-spacing: -.025em; }
 h1 { max-width: 800px; margin-bottom: 30px; font-size: clamp(3.6rem, 6.5vw, 6.4rem); }
 h2 { margin-bottom: 0; font-size: clamp(2.7rem, 5vw, 4.8rem); }
 h3 { line-height: 1.2; }
@@ -63,6 +57,8 @@ h3 { line-height: 1.2; }
 .figure-label { font-size: .68rem; color: #657382; text-transform: uppercase; letter-spacing: .12em; }
 .field-figure > p { margin: 0; color: var(--ink); font-size: .7rem; text-align: right; letter-spacing: .1em; text-transform: uppercase; }
 .specimen { position: relative; margin: 26px; }
+.brand-specimen { display: grid; place-items: center; margin: 8px 20px; }
+.brand-specimen img { display: block; width: min(100%, 330px); height: auto; filter: drop-shadow(0 18px 24px rgba(16, 31, 51, .12)); }
 .orbit { position: absolute; left: 50%; top: 50%; border: 1px solid var(--mist); border-radius: 50%; transform: translate(-50%, -50%) rotate(-15deg); }
 .orbit-one { width: 88%; height: 48%; }
 .orbit-two { width: 55%; height: 92%; transform: translate(-50%, -50%) rotate(42deg); }
@@ -216,7 +212,7 @@ h3 { line-height: 1.2; }
 
 @media (max-width: 600px) {
   :root { --shell: calc(100% - 28px); }.section{padding-block:78px}.site-header{width:calc(100% - 28px);height:74px}.site-nav{top:73px}
-  .brand-group { gap: 10px; }.up-brand { padding-left: 10px; }.up-brand img { width: 38px; height: 38px; }
+  .brand-group { gap: 10px; }.brand-logo { width: 122px; height: 48px; }.up-brand { padding-left: 10px; }.up-brand img { width: 34px; height: 34px; }
   h1{font-size:clamp(3rem,14vw,4.2rem)}h2{font-size:2.65rem}.hero{padding-top:55px}.hero-actions{align-items:flex-start;flex-direction:column;gap:20px}.field-figure{min-height:310px}.specimen{margin:12px}
   .about-grid{gap:40px}.research-areas{grid-template-columns:1fr}
   .heading-row{gap:25px;margin-bottom:48px}.project-card{grid-template-columns:34px 1fr;gap:10px}.project-content ul{gap:5px}
