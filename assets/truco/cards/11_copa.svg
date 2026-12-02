@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+  <title>11 de copa</title>
+  <rect x="10" y="10" width="580" height="880" rx="68" fill="#fffaf0"
+        stroke="#3a342c" stroke-width="8"/>
+  <g>
+    <text x="62" y="180" fill="#a83f35" font-family="Georgia, 'Times New Roman', serif"
+          font-size="154" font-weight="700">11</text>
+    <g transform="translate(150 270) scale(7.5)">
+      <path d="M7 5h26l-3 19c-1 7-5 11-8 12v10h8v7H10v-7h8V36c-4-2-8-6-9-12L7 5Z" fill="#a83f35"/><path d="M11 11h18l-2 12c-1 5-4 8-7 8s-6-3-7-8l-2-12Z" fill="#fffaf0" opacity=".55"/>
+    </g>
+  </g>
+</svg>

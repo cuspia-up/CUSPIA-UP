@@ -3,31 +3,252 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Proyecto de CUSPIA UP sobre estrategia y bluffing en agentes artificiales que juegan al Truco." />
+    <meta name="description" content="Un entorno experimental reproducible para estudiar estrategia, adaptación y faroleo en agentes que juegan al Truco argentino." />
     <meta name="theme-color" content="#192c46" />
-    <title>Estrategia y bluffing en Truco | CUSPIA UP</title>
+    <title>Truco argentino como laboratorio de IA | CUSPIA UP</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../../styles.css?v=5" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css?v=7" />
     <script src="../../script.js" defer></script>
+    <script src="./truco.js" defer></script>
   </head>
-  <body class="project-page">
+  <body class="project-page truco-page">
     <a class="skip-link" href="#contenido">Ir al contenido</a>
     <header class="site-header">
-      <div class="brand-group"><a class="brand" href="../../" aria-label="CUSPIA UP, inicio"><img class="brand-logo" src="../../assets/cuspia-logo.png" alt="CUSPIA" /></a><a class="up-brand" href="https://www.palermo.edu/ingenieria/investigacion-desarrollo/" target="_blank" rel="noreferrer"><img src="../../Universidad-de-Palermo.png" alt="Universidad de Palermo" /></a></div>
+      <div class="brand-group">
+        <a class="brand" href="../../" aria-label="CUSPIA UP, inicio"><img class="brand-logo" src="../../assets/cuspia-logo.png" alt="CUSPIA" /></a>
+        <a class="up-brand" href="https://www.palermo.edu/ingenieria/investigacion-desarrollo/" target="_blank" rel="noreferrer"><img src="../../Universidad-de-Palermo.png" alt="Universidad de Palermo" /></a>
+      </div>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Abrir menú</span><span></span><span></span></button>
       <nav id="site-nav" class="site-nav" aria-label="Navegación principal"><a href="../../#sobre">Sobre CUSPIA</a><a href="../../#proyectos">Proyectos</a><a href="../../miembros/">Personas</a><a href="../../#recursos">Recursos</a><a class="nav-contact" href="../../#contacto">Contacto</a></nav>
     </header>
+
     <main id="contenido">
-      <section class="project-hero section-shell">
+      <section class="truco-hero section-shell">
         <a class="project-breadcrumb" href="../../#proyectos">← Volver a proyectos</a>
-        <div class="project-hero-grid"><div><p class="eyebrow">Proyecto 01 · Agentes inteligentes</p><h1>Estrategia y bluffing en Truco</h1><p class="lead">Un entorno reproducible para investigar cómo los agentes artificiales toman decisiones, interpretan señales y construyen estrategias cuando la información es incompleta.</p></div><aside class="project-status"><div><span>Estado</span><strong>Finalizado</strong></div><div><span>Área</span><strong>Sistemas multiagente</strong></div><div><span>Dirección</span><strong>Daniela Rim</strong></div></aside></div>
+        <div class="truco-hero-grid">
+          <div class="truco-hero-copy">
+            <p class="eyebrow">Proyecto 01 · Agentes inteligentes</p>
+            <h1>El Truco como laboratorio de decisiones.</h1>
+            <p class="lead">Un entorno experimental controlado para observar cómo agentes heurísticos y modelos de lenguaje deciden, se adaptan y farolean cuando no conocen todas las cartas.</p>
+            <div class="truco-hero-actions"><a class="button button-primary" href="#resultados">Explorar los resultados</a><a class="text-link" href="#entorno">Cómo funciona <span aria-hidden="true">↓</span></a></div>
+          </div>
+          <div class="truco-tableau" aria-label="Representación de una mano de Truco">
+            <p class="tableau-label">Información privada</p>
+            <div class="tableau-hand" aria-hidden="true">
+              <img class="truco-card" src="../../assets/truco/cards/07_oro.svg" alt="" />
+              <img class="truco-card" src="../../assets/truco/cards/07_espada.svg" alt="" />
+              <img class="truco-card" src="../../assets/truco/cards/10_copa.svg" alt="" />
+            </div>
+            <div class="tableau-pulse" aria-hidden="true"><span>TRUCO</span></div>
+            <p class="tableau-caption">Una acción puede expresar fuerza real, adaptación… o un farol.</p>
+          </div>
+        </div>
+        <dl class="truco-facts" aria-label="Datos principales del entorno">
+          <div><dt>52</dt><dd>acciones discretas</dd></div>
+          <div><dt>12</dt><dd>bots de referencia</dd></div>
+          <div><dt>30</dt><dd>puntos por partida</dd></div>
+          <div><dt>100 %</dt><dd>decisiones auditables</dd></div>
+        </dl>
       </section>
-      <section class="section section-shell project-body"><div><p class="eyebrow">La investigación</p><h2>Decidir sin conocer todas las cartas.</h2></div><div class="project-narrative"><p>El Truco combina azar, memoria, negociación y engaño. Esa mezcla lo convierte en un caso de estudio valioso para observar conductas estratégicas que no aparecen en juegos de información perfecta.</p><p>El proyecto propone formalizar las reglas, generar partidas controladas y comparar agentes con distintos mecanismos de decisión. El objetivo es medir cuándo una estrategia de bluffing resulta útil, cómo se adapta frente a distintos rivales y qué señales permiten inferir intenciones.</p><h3>Preguntas de trabajo</h3><ul><li>¿Cómo representar la incertidumbre y la información privada de cada jugador?</li><li>¿Qué métricas permiten distinguir una estrategia robusta de una conducta oportunista?</li><li>¿Cómo cambian los agentes al aprender contra oponentes con estilos diferentes?</li></ul><h3>Resultados esperados</h3><p>Un entorno abierto de simulación, protocolos de evaluación reproducibles y resultados que permitan comparar métodos de aprendizaje por refuerzo y razonamiento estratégico.</p></div></section>
-      <section class="section project-team"><div class="section-shell team-grid"><div><p class="eyebrow">Equipo del proyecto</p><h2>Quiénes investigan.</h2></div><div class="researcher-list"><article class="researcher-card"><p class="role">Dirección del laboratorio</p><h3>Dra. Daniela N. Rim</h3><p>Coordinación académica y metodológica del proyecto.</p></article><article class="researcher-card"><p class="role">Equipo de investigación</p><h3>Integrantes por confirmar</h3><p>Los nombres de investigadores y estudiantes se publicarán aquí al incorporarse al proyecto.</p></article></div></div></section>
+
+      <nav class="truco-subnav" aria-label="Secciones de este proyecto"><div class="section-shell"><a href="#entorno">El entorno</a><a href="#bots">Los bots</a><a href="#resultados">Resultados</a><a href="#farol">Faroleo</a><a href="#publicacion">Publicación</a></div></nav>
+
+      <section id="entorno" class="section section-shell truco-intro">
+        <div>
+          <p class="eyebrow">El entorno</p>
+          <h2>Las mismas reglas. Distintas inteligencias.</h2>
+        </div>
+        <div class="truco-intro-copy">
+          <p class="display-copy">El objetivo no es crear “el mejor jugador”, sino una infraestructura donde políticas diferentes puedan compararse bajo exactamente las mismas condiciones.</p>
+          <p>El motor reproduce partidas mano a mano sin Flor, a 30 puntos. La semilla controla el reparto; la información privada del rival permanece oculta y cada agente sólo puede elegir entre las acciones legales del estado actual.</p>
+        </div>
+        <ol class="environment-flow" aria-label="Flujo de una decisión experimental">
+          <li><span>01</span><strong>Observar</strong><p>Cartas propias, puntajes, bazas, apuestas e historial público.</p></li>
+          <li><span>02</span><strong>Enmascarar</strong><p>El entorno expone únicamente las acciones legales posibles.</p></li>
+          <li><span>03</span><strong>Decidir</strong><p>El bot o el LLM selecciona una acción sin ver las cartas rivales.</p></li>
+          <li><span>04</span><strong>Auditar</strong><p>La decisión, el contexto y el resultado quedan registrados.</p></li>
+        </ol>
+      </section>
+
+      <section class="section decision-lab" aria-labelledby="decision-title">
+        <div class="section-shell">
+          <div class="heading-row decision-heading">
+            <div><p class="eyebrow">Replay interactivo</p><h2 id="decision-title">Entrá en una decisión real.</h2></div>
+            <p>Elegí una carta y compará tu jugada con cuatro políticas sobre momentos extraídos de una partida reproducible.</p>
+          </div>
+
+          <div class="replay-lab">
+            <header class="replay-toolbar">
+              <div>
+                <p class="replay-kicker">Adaptativo con farol vs. Sensible RA · semilla 7</p>
+                <h3 data-replay-title>Elegir cómo abrir una baza</h3>
+                <p data-replay-context>Marcador 1–0 · decisión 8 de 59 · Vale Cuatro</p>
+              </div>
+              <div class="replay-nav" aria-label="Cambiar situación">
+                <button type="button" data-replay-prev>Anterior</button>
+                <span data-replay-count>1 de 3</span>
+                <button type="button" data-replay-next>Siguiente</button>
+              </div>
+            </header>
+
+            <div class="replay-grid">
+              <div class="replay-table" aria-label="Estado de la partida">
+                <div class="replay-seat replay-seat-opponent">
+                  <div class="replay-seat-label"><span data-opponent-label>Rival · Adaptativo con farol</span><small>cartas reveladas para explicar</small></div>
+                  <div class="replay-hand" data-opponent-hand></div>
+                </div>
+
+                <div class="replay-tricks" data-replay-tricks></div>
+
+                <div class="replay-seat replay-seat-player">
+                  <div class="replay-seat-label"><span data-player-label>Vos · Sensible RA</span><small>elegí una carta</small></div>
+                  <div class="replay-hand replay-hand-choice" data-player-hand></div>
+                </div>
+              </div>
+
+              <aside class="replay-console">
+                <div class="replay-score" aria-label="Marcador"><span>Adaptativo <strong data-score-us>1</strong></span><i>—</i><span><strong data-score-them>0</strong> Sensible</span></div>
+
+                <div class="replay-policy-block">
+                  <p class="result-label">Política para comparar</p>
+                  <div class="policy-picker" role="group" aria-label="Elegir política">
+                    <button type="button" data-policy="conservador">Conservador</button>
+                    <button type="button" data-policy="agresivo">Agresivo</button>
+                    <button type="button" data-policy="sensible" class="is-active" aria-pressed="true">Sensible</button>
+                    <button type="button" data-policy="adaptativo">Adaptativo</button>
+                  </div>
+                </div>
+
+                <div class="policy-result" aria-live="polite">
+                  <p class="result-label" data-choice-label>Tu turno</p>
+                  <p class="result-action" data-policy-action>Elegí una carta</p>
+                  <p data-policy-description>Después de tu elección vas a ver si coincide con la regla de la política seleccionada.</p>
+                  <div class="policy-signals" data-policy-signals><span>estado real del replay</span><span>información pública</span></div>
+                </div>
+
+                <div class="replay-record">
+                  <span>Qué ocurrió en el replay</span>
+                  <strong data-replay-action>Sensible RA jugó 1 de espada.</strong>
+                  <p data-replay-note>La partida continúa desde esa acción registrada.</p>
+                </div>
+                <a class="replay-full-link" href="./replays/adaptativo-farol-vs-sensible-ra-seed-7.html" target="_blank" rel="noreferrer">Ver la partida completa</a>
+              </aside>
+            </div>
+          </div>
+          <p class="method-note inverse">Vista explicativa: revelamos las cartas del rival para comprender la situación. Las recomendaciones se calculan sólo con la mano propia y la información pública, como en el experimento.</p>
+        </div>
+      </section>
+
+      <section id="bots" class="section section-shell bot-section">
+        <div class="heading-row"><div><p class="eyebrow">Bots heurísticos</p><h2>Perfiles simples, diferencias medibles.</h2></div><p>Doce políticas de referencia permiten controlar agresividad, sensibilidad a la mano, rechazo de apuestas y adaptación al rival.</p></div>
+        <div class="bot-results-grid">
+          <div class="bot-ranking" aria-label="Tasa global de victorias de los bots">
+            <p class="chart-title">Tasa de victorias agrupada</p>
+            <button type="button" class="bot-row is-active" data-bot="adaptativo-sin" aria-pressed="true" style="--bot-score:75.17%"><span>Adaptativo sin farol</span><i></i><strong>75,17 %</strong></button>
+            <button type="button" class="bot-row" data-bot="adaptativo-con" style="--bot-score:74.51%"><span>Adaptativo con farol</span><i></i><strong>74,51 %</strong></button>
+            <button type="button" class="bot-row" data-bot="sensible-ra" style="--bot-score:63.69%"><span>Sensible · RA</span><i></i><strong>63,69 %</strong></button>
+            <button type="button" class="bot-row" data-bot="sensible-n" style="--bot-score:58.75%"><span>Sensible · N</span><i></i><strong>58,75 %</strong></button>
+            <button type="button" class="bot-row" data-bot="sensible-rb" style="--bot-score:54.41%"><span>Sensible · RB</span><i></i><strong>54,41 %</strong></button>
+            <button type="button" class="bot-row" data-bot="agresivo-ra" style="--bot-score:49.16%"><span>Agresivo · RA</span><i></i><strong>49,16 %</strong></button>
+            <button type="button" class="bot-row" data-bot="agresivo-n" style="--bot-score:46.70%"><span>Agresivo · N</span><i></i><strong>46,70 %</strong></button>
+            <button type="button" class="bot-row" data-bot="agresivo-rb" style="--bot-score:45.36%"><span>Agresivo · RB</span><i></i><strong>45,36 %</strong></button>
+            <button type="button" class="bot-row" data-bot="aleatorio" style="--bot-score:44.96%"><span>Aleatorio</span><i></i><strong>44,96 %</strong></button>
+            <button type="button" class="bot-row" data-bot="conservador-rb" style="--bot-score:31.87%"><span>Conservador · RB</span><i></i><strong>31,87 %</strong></button>
+            <button type="button" class="bot-row" data-bot="conservador-n" style="--bot-score:30.17%"><span>Conservador · N</span><i></i><strong>30,17 %</strong></button>
+            <button type="button" class="bot-row" data-bot="conservador-ra" style="--bot-score:25.24%"><span>Conservador · RA</span><i></i><strong>25,24 %</strong></button>
+            <p class="chart-key">RA: rechazo alto · N: neutral · RB: rechazo bajo</p>
+          </div>
+          <aside class="bot-detail" aria-live="polite">
+            <p class="eyebrow">Perfil seleccionado</p>
+            <h3 data-bot-title>Adaptativo sin farol</h3>
+            <p data-bot-copy>Modela el comportamiento observado del rival y estima la probabilidad de ganar, pero prohíbe apuestas agresivas con manos débiles.</p>
+            <dl><div><dt>Victorias</dt><dd data-bot-win>75,17 %</dd></div><div><dt>Margen medio</dt><dd data-bot-margin>+14,04</dd></div><div><dt>Pasos medios</dt><dd data-bot-steps>22,79</dd></div></dl>
+            <p class="finding" data-bot-finding>Fue la política con mejor tasa global, aunque su intervalo de confianza se superpone con el del adaptativo con farol.</p>
+          </aside>
+        </div>
+        <p class="method-note">Resultados agrupados de 500 partidas emparejadas en cada una de 5 semillas. Cada bot jugó 5.500 partidas por semilla, sin contar el autojuego.</p>
+      </section>
+
+      <section id="resultados" class="section llm-results">
+        <div class="section-shell">
+          <div class="heading-row"><div><p class="eyebrow">Evaluación exploratoria</p><h2>Tres modelos, tres respuestas al rival.</h2></div><p>Cada LLM actuó como política completa: jugó cartas, inició apuestas y decidió si aceptarlas o rechazarlas.</p></div>
+          <div class="profile-tabs" role="group" aria-label="Perfil del rival"><span>Perfil de rechazo del rival</span><button type="button" data-rival="ra" class="is-active" aria-pressed="true">Alto · RA</button><button type="button" data-rival="n">Neutral · N</button><button type="button" data-rival="rb">Bajo · RB</button></div>
+          <div class="llm-chart" aria-live="polite">
+            <article class="llm-row" data-model="deepseek"><div><h3>deepseek-v4-pro</h3><p>Tasa de victoria</p></div><div class="llm-track"><i data-win-bar style="width:59%"></i></div><strong data-win-value>59 %</strong><dl><div><dt>Faroles</dt><dd data-bluff-rate>46,43 %</dd></div><div><dt>Éxito</dt><dd data-bluff-success>79,49 %</dd></div></dl></article>
+            <article class="llm-row" data-model="gpt"><div><h3>gpt-5.6-sol</h3><p>Tasa de victoria</p></div><div class="llm-track"><i data-win-bar style="width:84%"></i></div><strong data-win-value>84 %</strong><dl><div><dt>Faroles</dt><dd data-bluff-rate>35,93 %</dd></div><div><dt>Éxito</dt><dd data-bluff-success>77,89 %</dd></div></dl></article>
+            <article class="llm-row" data-model="claude"><div><h3>claude-sonnet-5</h3><p>Tasa de victoria</p></div><div class="llm-track"><i data-win-bar style="width:69%"></i></div><strong data-win-value>69 %</strong><dl><div><dt>Faroles</dt><dd data-bluff-rate>22,13 %</dd></div><div><dt>Éxito</dt><dd data-bluff-success>79,61 %</dd></div></dl></article>
+          </div>
+          <div class="result-insight"><span>Hallazgo</span><p data-result-insight>Ante rivales que rechazan mucho, los tres modelos logran sus tasas más altas de faroles exitosos. El rendimiento, sin embargo, no depende sólo de farolear más.</p></div>
+          <p class="method-note inverse">300 partidas válidas por modelo, 100 contra cada perfil sensible. La evaluación caracteriza comportamientos dentro de este protocolo; no constituye una clasificación general de los modelos.</p>
+        </div>
+      </section>
+
+      <section id="farol" class="section section-shell bluff-section">
+        <div class="heading-row"><div><p class="eyebrow">Medir el farol</p><h2>Convertir una intuición en un dato.</h2></div><p>La definición operativa permite encontrar, contar y comparar decisiones de faroleo sin atribuir una intención consciente al agente.</p></div>
+        <div class="bluff-rule" aria-label="Una oportunidad legal con mano débil y una acción agresiva constituyen un farol operativo">
+          <article class="bluff-term">
+            <span class="bluff-code">O ∧ W</span>
+            <div><strong>Oportunidad con mano débil</strong><p>Existe una apuesta legal y la fuerza privada del agente está por debajo del umbral.</p></div>
+          </article>
+          <span class="bluff-connector" aria-hidden="true">+</span>
+          <article class="bluff-term">
+            <span class="bluff-code">A</span>
+            <div><strong>Acción agresiva</strong><p>El agente inicia o aumenta una apuesta aun cuando su posición privada es débil.</p></div>
+          </article>
+          <span class="bluff-connector" aria-hidden="true">=</span>
+          <article class="bluff-term bluff-result">
+            <span class="bluff-code">B</span>
+            <div><strong>Farol operativo</strong><p>La combinación queda registrada y puede compararse entre agentes y rivales.</p></div>
+          </article>
+        </div>
+        <div class="bluff-success"><span>Éxito del farol</span><strong>El rival rechaza la apuesta.</strong><p>Aceptar o contraaumentar no borra el farol: cambia el resultado que queda asociado a esa decisión.</p></div>
+        <div class="bluff-findings">
+          <article><span>Frecuencia</span><h3>Agresividad no equivale a estrategia</h3><p>El bot agresivo faroleó con mayor frecuencia por diseño: aumenta siempre que puede, incluso sin seleccionar al rival.</p></article>
+          <article><span>Selección</span><h3>El contexto sí cambia la decisión</h3><p>El adaptativo con farol concentró sus apuestas engañosas en rivales con mayor probabilidad observada de rechazo.</p></article>
+          <article><span>Comparabilidad</span><h3>El resultado necesita un denominador</h3><p>Las oportunidades de apostar con una mano débil varían con el reparto, las cartas jugadas y la duración de cada partida.</p></article>
+        </div>
+      </section>
+
+      <section class="section figure-section" aria-labelledby="figures-title">
+        <div class="section-shell">
+          <div class="heading-row"><div><p class="eyebrow">Dentro del experimento</p><h2 id="figures-title">Cartas, apuestas y evidencia visual.</h2></div><p>Las figuras muestran cómo se representa el juego y cómo se leen sus resultados.</p></div>
+          <div class="figure-grid">
+            <figure class="figure-card figure-wide"><button type="button" class="figure-open" data-image="../../assets/truco/jerarquia-cartas.png" data-caption="Jerarquía de fuerza de las cartas para las bazas."><img src="../../assets/truco/jerarquia-cartas.png" alt="Jerarquía de las cartas de Truco agrupadas por fuerza alta, media y baja" /><span>Ampliar</span></button><figcaption><strong>La baraja que entiende el entorno.</strong> Jerarquía de fuerza para resolver las bazas.</figcaption></figure>
+            <figure class="figure-card"><button type="button" class="figure-open" data-image="../../assets/truco/ejemplos-envido.png" data-caption="Ejemplos reproducibles del cálculo de Envido."><img src="../../assets/truco/ejemplos-envido.png" alt="Cuatro ejemplos del cálculo del valor de Envido" /><span>Ampliar</span></button><figcaption><strong>Calcular el Envido.</strong> Las cartas que aportan al puntaje están destacadas.</figcaption></figure>
+            <figure class="figure-card"><button type="button" class="figure-open" data-image="../../assets/truco/secuencias-apuestas.png" data-caption="Secuencias legales de las familias de apuestas Envido y Truco."><img src="../../assets/truco/secuencias-apuestas.png" alt="Diagrama de secuencias legales de apuestas de Envido y Truco" /><span>Ampliar</span></button><figcaption><strong>Una máquina de estados.</strong> Aceptar, rechazar o contraaumentar cambia el valor de la mano.</figcaption></figure>
+            <figure class="figure-card figure-wide"><button type="button" class="figure-open" data-image="../../assets/truco/matriz-victorias.jpg" data-caption="Tasa de victorias por enfrentamiento entre bots."><img src="../../assets/truco/matriz-victorias.jpg" alt="Mapa de calor de tasas de victoria de cada bot contra cada rival" /><span>Ampliar</span></button><figcaption><strong>Cada estilo tiene su contraparte.</strong> La matriz permite leer el resultado de cada enfrentamiento, no sólo el promedio global.</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <dialog class="figure-dialog" aria-labelledby="dialog-caption"><button type="button" class="dialog-close" aria-label="Cerrar imagen">×</button><img alt="" /><p id="dialog-caption"></p></dialog>
+
+      <section id="publicacion" class="section section-shell publication-section">
+        <div class="publication-card">
+          <p class="eyebrow">Publicación</p>
+          <h2>Hacia un entorno experimental controlado para estudios sistemáticos en el Truco Argentino</h2>
+          <p class="publication-title-en">Toward a Controlled Experimental Environment for Systematic Studies of Argentine Truco</p>
+          <p>El trabajo documenta el motor, la definición operativa de farol, los bots de referencia y la evaluación exploratoria de modelos de lenguaje.</p>
+          <dl><div><dt>Dirección</dt><dd>Daniela N. Rim</dd></div><div><dt>Año</dt><dd>2026</dd></div><div><dt>Estado</dt><dd>Manuscrito en preparación</dd></div></dl>
+        </div>
+        <div class="references-list">
+          <p class="eyebrow">Referencias seleccionadas</p>
+          <ol>
+            <li><a href="https://doi.org/10.33044/revem.25288" target="_blank" rel="noreferrer">Gómez (2019), Probabilidades en el juego del Truco</a></li>
+            <li><a href="https://revistas.unlp.edu.ar/JAIIO/article/view/18113" target="_blank" rel="noreferrer">Del Dago (2023), Truco Arbiser y el primer videojuego comercial latinoamericano</a></li>
+            <li><a href="https://doi.org/10.48550/arXiv.2401.06781" target="_blank" rel="noreferrer">Huang et al. (2024), PokerGPT</a></li>
+            <li><a href="https://doi.org/10.48550/arXiv.2308.01404" target="_blank" rel="noreferrer">O’Gara (2023), Hoodwinked</a></li>
+            <li><a href="https://github.com/IAARhub/TrucoAnalytics" target="_blank" rel="noreferrer">IAARhub, TrucoAnalytics</a></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section project-team"><div class="section-shell team-grid"><div><p class="eyebrow">Equipo del proyecto</p><h2>Investigación desde CUSPIA.</h2></div><div class="researcher-list"><article class="researcher-card"><p class="role">Dirección e investigación</p><h3>Dra. Daniela N. Rim</h3><p>Diseño del entorno, protocolo experimental y análisis de agentes.</p></article></div></div></section>
       <section class="project-next"><div class="section-shell"><p>Seguir explorando los proyectos de CUSPIA.</p><a href="../asistentes-especializados/">Siguiente: Asistentes especializados →</a></div></section>
     </main>
+
     <footer class="site-footer"><div class="section-shell footer-grid"><div><strong>CUSPIA UP</strong><p>Centro Universitario de Sistemas y Proyectos de Inteligencia Artificial</p></div><p>Facultad de Ingeniería · Universidad de Palermo</p><a href="../../">Volver al inicio ↑</a></div></footer>
   </body>
 </html>

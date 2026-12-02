@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+  <title>3 de espada</title>
+  <rect x="10" y="10" width="580" height="880" rx="68" fill="#fffaf0"
+        stroke="#3a342c" stroke-width="8"/>
+  <g>
+    <text x="62" y="180" fill="#55768a" font-family="Georgia, 'Times New Roman', serif"
+          font-size="154" font-weight="700">3</text>
+    <g transform="translate(150 270) scale(7.5)">
+      <path d="M20 1 L24 9 V42 L33 44 L32 51 L24 50 V58 H16 V50 L8 52 L7 45 L16 42 V9 Z" fill="#55768a"/><path d="M19 10 H21 V42 H19 Z" fill="#fffaf0" opacity=".35"/>
+    </g>
+  </g>
+</svg>

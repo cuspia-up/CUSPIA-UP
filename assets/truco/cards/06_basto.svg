@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+  <title>6 de basto</title>
+  <rect x="10" y="10" width="580" height="880" rx="68" fill="#fffaf0"
+        stroke="#3a342c" stroke-width="8"/>
+  <g>
+    <text x="62" y="180" fill="#6f4d2e" font-family="Georgia, 'Times New Roman', serif"
+          font-size="154" font-weight="700">6</text>
+    <g transform="translate(150 270) scale(7.5)">
+      <path d="M13 55h3l-3-37C12 8 14 3 20 2c6 0 9 5 8 14l-4 39h3v4H13v-4Z" fill="#6f4d2e"/><path d="M17 54 15 17c-.6-8 1-11 5-12 4 .4 6 4 5 11l-4 38h-4Z" fill="#fffaf0" opacity=".62"/>
+    </g>
+  </g>
+</svg>
