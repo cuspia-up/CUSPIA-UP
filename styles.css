@@ -131,6 +131,14 @@ h3 { line-height: 1.2; }
 .person-card, .join-card { min-height: 330px; border: 1px solid var(--line); padding: 30px; }
 .person-lead { display: grid; grid-template-columns: 220px 1fr; gap: 35px; align-items: center; }
 .portrait-placeholder { height: 265px; display: grid; place-items: center; background: var(--ink); color: var(--saffron); font: 500 3.6rem var(--serif); }
+.person-profile { display: grid; grid-template-columns: minmax(220px, 290px) 1fr; gap: 42px; align-items: start; }
+.person-portrait { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 34%; }
+.person-profile-content h3 { margin-bottom: 22px; font-size: 2.25rem; }
+.person-bio { display: grid; gap: 16px; }
+.person-bio p { margin: 0; color: #52616e; line-height: 1.72; }
+.profile-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.profile-links a { padding: 9px 13px; border: 1px solid var(--mist); color: var(--ink); font-size: .78rem; font-weight: 700; text-underline-offset: 4px; }
+.profile-links a:hover { border-color: var(--saffron); background: var(--saffron); color: var(--ink-deep); }
 .role { color: var(--saffron); font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .person-card h3, .join-card h3 { font-family: var(--serif); font-size: 1.8rem; font-weight: 600; }
 .person-card p:last-child, .join-card > p { color: #61707c; }
@@ -226,7 +234,7 @@ h3 { line-height: 1.2; }
   h1{font-size:clamp(3rem,14vw,4.2rem)}h2{font-size:2.65rem}.hero{padding-top:55px}.hero-actions{align-items:flex-start;flex-direction:column;gap:20px}.field-figure{min-height:310px}.specimen{margin:12px}
   .about-grid{gap:40px}.research-areas{grid-template-columns:1fr}
   .heading-row{gap:25px;margin-bottom:48px}.project-card{grid-template-columns:34px 1fr;gap:10px}.project-content ul{gap:5px}
-  .person-lead{grid-template-columns:1fr}.portrait-placeholder{height:220px}.resource-grid{grid-template-columns:1fr}
+  .person-lead,.person-profile{grid-template-columns:1fr}.portrait-placeholder{height:220px}.person-portrait{max-width:420px}.resource-grid{grid-template-columns:1fr}
   .project-hero { padding-block: 55px; }.project-breadcrumb{margin-bottom:30px}.project-hero h1{font-size:clamp(2.85rem,14vw,4.2rem);overflow-wrap:anywhere}.project-next .section-shell{align-items:flex-start;flex-direction:column}
   .news-feature{grid-template-columns:65px 1fr;gap:15px}.news-mark{display:none}.contact-grid{gap:50px}.contact-details>div{grid-template-columns:1fr;gap:8px}.footer-grid{grid-template-columns:1fr;gap:25px;align-items:start}
 }
