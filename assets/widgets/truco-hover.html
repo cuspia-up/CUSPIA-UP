@@ -129,7 +129,8 @@
 <script>
   /* En pantallas táctiles no hay "hover": un toque activa / desactiva la animación */
   document.querySelectorAll('.truco-anim').forEach(function (el) {
-    el.addEventListener('click', function () { el.classList.toggle('activa'); });
+    el.setAttribute('aria-label', 'Abrir el proyecto Estrategia y bluffing en Truco');
+    el.addEventListener('click', function () { window.top.location.href = '../../proyectos/truco/'; });
     el.addEventListener('mouseleave', function () { el.classList.remove('activa'); });
   });
 </script>

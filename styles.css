@@ -114,6 +114,9 @@ h3 { line-height: 1.2; }
 .project-link span { color: var(--saffron); }
 .project-visual { grid-column: 3; align-self: center; justify-self: end; width: 280px; height: 300px; overflow: hidden; }
 .project-visual iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; }
+.project-visual-link { cursor: pointer; }
+.project-visual-link iframe { pointer-events: none; }
+.project-visual:focus-visible { outline: 3px solid var(--saffron); outline-offset: 5px; }
 .project-glyph { align-self: center; justify-self: end; width: 180px; height: 180px; position: relative; }
 .glyph-cards span { position: absolute; width: 75px; height: 110px; border: 1px solid var(--ink); background: var(--paper-light); }
 .glyph-cards span:nth-child(1){left:25px;top:35px;transform:rotate(-16deg)}.glyph-cards span:nth-child(2){left:55px;top:24px;transform:rotate(3deg)}.glyph-cards span:nth-child(3){left:82px;top:40px;transform:rotate(18deg);border-color:var(--saffron)}
