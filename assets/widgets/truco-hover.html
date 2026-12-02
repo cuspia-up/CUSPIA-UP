@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truco — animación al pasar el mouse</title>
+<style>
+  /* Solo para esta página de prueba */
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center;
+         background: #f3efe6; font-family: Georgia, 'Times New Roman', serif; }
+
+  /* ===================== COMPONENTE (copiar desde acá) ===================== */
+  .truco-anim {
+    --mesa: #2f5d4a; --mesa-borde: #234638; --tinta: #3a342c;
+    position: relative; width: 100%; max-width: 520px; aspect-ratio: 4 / 3;
+    border-radius: 28px; overflow: hidden; cursor: pointer;
+    background: radial-gradient(ellipse at 50% 45%, #3b7259 0%, var(--mesa) 60%, var(--mesa-borde) 100%);
+    box-shadow: inset 0 0 0 10px var(--mesa-borde), 0 12px 30px rgba(0,0,0,.18);
+    font-family: Georgia, 'Times New Roman', serif;
+    -webkit-tap-highlight-color: transparent; outline: none;
+    display: block; padding: 0; border: 0; margin: 0; font: inherit; color: inherit; text-align: left;
+  }
+  .truco-anim:active { transform: scale(.985); }
+  .truco-anim:focus-visible { box-shadow: inset 0 0 0 10px var(--mesa-borde), 0 0 0 4px #d39a25; }
+
+  .truco-anim .carta {
+    display: block; position: absolute; width: 27%; top: 30%; left: 50%;
+    filter: drop-shadow(0 6px 8px rgba(0,0,0,.35));
+    opacity: 0;
+    /* salida rápida y sin demoras cuando se va el mouse */
+    transition: transform .35s ease-in, opacity .25s ease-in, filter .3s;
+  }
+  .truco-anim .carta svg { display: block; width: 100%; height: auto; }
+
+  /* Posición inicial: fuera de la mesa */
+  .truco-anim .carta-a { transform: translate(-150%, 140%) rotate(-35deg); }
+  .truco-anim .carta-b { transform: translate(120%, -160%) rotate(40deg); }
+
+  /* --- Al pasar el mouse (o tocar / enfocar) --- */
+  .truco-anim:hover .carta-a,
+  .truco-anim.activa .carta-a,
+  .truco-anim:focus-visible .carta-a {
+    opacity: 1; transform: translate(-95%, 0) rotate(-8deg);
+    transition: transform .55s cubic-bezier(.2,.8,.25,1.1), opacity .2s, filter .4s;
+  }
+  .truco-anim:hover .carta-b,
+  .truco-anim.activa .carta-b,
+  .truco-anim:focus-visible .carta-b {
+    opacity: 1; transform: translate(-15%, -6%) rotate(7deg);
+    transition: transform .55s cubic-bezier(.2,.8,.25,1.15) .7s, opacity .2s .7s, filter .4s 1.25s;
+    filter: drop-shadow(0 6px 8px rgba(0,0,0,.35)) drop-shadow(0 0 14px rgba(255,214,120,.95));
+  }
+  /* La carta que pierde se apaga un poco */
+  .truco-anim:hover .carta-a,
+  .truco-anim.activa .carta-a,
+  .truco-anim:focus-visible .carta-a {
+    animation: truco-pierde .01s 1.25s forwards;
+  }
+  @keyframes truco-pierde {
+    to { filter: drop-shadow(0 4px 6px rgba(0,0,0,.3)) saturate(.45) brightness(.8); }
+  }
+
+  /* Globo de diálogo */
+  .truco-anim .globo {
+    display: block; position: absolute; right: 9%; top: 9%;
+    background: #fffaf0; color: var(--tinta);
+    border: 4px solid var(--tinta); border-radius: 22px;
+    padding: .35em .8em; font-weight: 700; font-size: clamp(20px, 6vw, 34px);
+    letter-spacing: .02em; white-space: nowrap;
+    transform-origin: 20% 110%;
+    transform: scale(0) rotate(-12deg); opacity: 0;
+    transition: transform .2s ease-in, opacity .15s;
+  }
+  .truco-anim .globo::after { /* colita del globo */
+    content: ""; position: absolute; left: 16%; bottom: -18px;
+    width: 22px; height: 22px; background: #fffaf0;
+    border-right: 4px solid var(--tinta); border-bottom: 4px solid var(--tinta);
+    transform: skewX(25deg) rotate(45deg);
+  }
+  .truco-anim .globo span { color: #a63f37; }
+  .truco-anim:hover .globo,
+  .truco-anim.activa .globo,
+  .truco-anim:focus-visible .globo {
+    opacity: 1; transform: scale(1) rotate(-4deg);
+    transition: transform .45s cubic-bezier(.34,1.7,.64,1) 1.35s, opacity .15s 1.35s;
+    animation: truco-latido 1.6s ease-in-out 2s infinite;
+  }
+  @keyframes truco-latido {
+    0%, 100% { transform: scale(1) rotate(-4deg); }
+    50%      { transform: scale(1.07) rotate(-2deg); }
+  }
+
+
+  /* Accesibilidad: sin movimiento si el usuario lo pidió */
+  @media (prefers-reduced-motion: reduce) {
+    .truco-anim *, .truco-anim *::after { transition-duration: .01s !important; animation: none !important; }
+  }
+  /* ======================================================================== */
+</style>
+</head>
+<body>
+
+<!-- ===================== COMPONENTE (copiar desde acá) ===================== -->
+<button type="button" class="truco-anim" aria-label="¡Truco!">
+
+  <span class="carta carta-a" aria-hidden="true">
+    <svg viewBox="0 0 600 900" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="10" width="580" height="880" rx="68" fill="#fffaf0" stroke="#3a342c" stroke-width="8"/>
+      <text x="62" y="180" fill="#d39a25" font-family="Georgia, 'Times New Roman', serif" font-size="154" font-weight="700">7</text>
+      <g transform="translate(150 270) scale(7.5)">
+        <circle cx="20" cy="30" r="16" fill="#d39a25"/><circle cx="20" cy="30" r="11" fill="none" stroke="#fffaf0" stroke-width="2"/><circle cx="20" cy="30" r="5" fill="#fffaf0" opacity=".65"/><path d="M20 14v32M4 30h32" stroke="#fffaf0" stroke-width="1" opacity=".45"/>
+      </g>
+    </svg>
+  </span>
+
+  <span class="carta carta-b" aria-hidden="true">
+    <svg viewBox="0 0 600 900" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="10" width="580" height="880" rx="68" fill="#fffaf0" stroke="#3a342c" stroke-width="8"/>
+      <text x="62" y="180" fill="#55768a" font-family="Georgia, 'Times New Roman', serif" font-size="154" font-weight="700">1</text>
+      <g transform="translate(150 270) scale(7.5)">
+        <path d="M20 1 L24 9 V42 L33 44 L32 51 L24 50 V58 H16 V50 L8 52 L7 45 L16 42 V9 Z" fill="#55768a"/><path d="M19 10 H21 V42 H19 Z" fill="#fffaf0" opacity=".35"/>
+      </g>
+    </svg>
+  </span>
+
+  <span class="globo" aria-hidden="true">¡<span>Truco</span>!</span>
+</button>
+
+<script>
+  /* En pantallas táctiles no hay "hover": un toque activa / desactiva la animación */
+  document.querySelectorAll('.truco-anim').forEach(function (el) {
+    el.addEventListener('click', function () { el.classList.toggle('activa'); });
+    el.addEventListener('mouseleave', function () { el.classList.remove('activa'); });
+  });
+</script>
+<!-- ======================================================================== -->
+
+</body>
+</html>

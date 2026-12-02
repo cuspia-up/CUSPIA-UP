@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ojo cartoon con mira</title>
+<style>
+  /* Solo para esta página de prueba */
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f6f3ee; }
+
+  /* ===================== COMPONENTE (copiar desde acá) ===================== */
+  .ojo-btn {
+    position: relative; display: block; width: 100%; max-width: 360px; aspect-ratio: 4 / 3;
+    padding: 0; margin: 0; border: 0; background: none; cursor: pointer; font: inherit;
+    -webkit-tap-highlight-color: transparent; outline: none; border-radius: 24px; overflow: visible;
+  }
+  .ojo-btn:focus-visible { box-shadow: 0 0 0 4px #e23b3b55; }
+  .ojo-btn > svg { display: block; width: 100%; height: 100%; }
+
+  /* --- Mirada en reposo: arriba, abajo, costados --- */
+  .ojo-btn .iris { transition: transform .12s ease-out; animation: ojo-mira 6s ease-in-out infinite; }
+  @keyframes ojo-mira {
+    0%, 8%    { transform: translate(0, 0); }
+    13%, 24%  { transform: translate(0, -34px); }    /* arriba */
+    29%, 38%  { transform: translate(0, 0); }
+    43%, 54%  { transform: translate(-46px, 4px); }  /* izquierda */
+    60%, 70%  { transform: translate(46px, 4px); }   /* derecha */
+    76%, 88%  { transform: translate(0, 32px); }     /* abajo */
+    94%, 100% { transform: translate(0, 0); }
+  }
+  /* Parpadeo */
+  .ojo-btn .parpado { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0);
+                      animation: ojo-parpadeo 4.3s infinite; }
+  @keyframes ojo-parpadeo {
+    0%, 92%, 100% { transform: scaleY(0); }
+    95%           { transform: scaleY(1); }
+  }
+  .ojo-btn .pupila { transform-box: fill-box; transform-origin: center; transition: transform .25s ease; }
+
+  /* --- Al pasar el mouse: deja de pasear la mirada y aparece la mira --- */
+  .ojo-btn:hover, .ojo-btn.activa { cursor: none; }
+  .ojo-btn:hover .iris, .ojo-btn.activa .iris, .ojo-btn:focus-visible .iris { animation: none; }
+  .ojo-btn:hover .pupila, .ojo-btn.activa .pupila, .ojo-btn:focus-visible .pupila { transform: scale(.6); }
+  .ojo-btn:hover .parpado, .ojo-btn.activa .parpado { animation: none; }
+
+  .ojo-btn .mira {
+    position: absolute; left: 50%; top: 50%; width: 30%; aspect-ratio: 1;
+    pointer-events: none; translate: -50% -50%;
+    opacity: 0; scale: 1.8; rotate: -90deg;
+    transition: opacity .15s, scale .3s ease, rotate .3s ease;
+  }
+  .ojo-btn:hover .mira, .ojo-btn.activa .mira, .ojo-btn:focus-visible .mira {
+    opacity: 1; scale: 1; rotate: 0deg;
+    transition: opacity .15s, scale .35s cubic-bezier(.34,1.6,.64,1), rotate .35s ease-out;
+  }
+  .ojo-btn .mira svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .ojo-btn .mira .anillo { transform-origin: 50px 50px; animation: mira-pulso 1.2s ease-in-out infinite; }
+  @keyframes mira-pulso { 0%, 100% { transform: scale(1); } 50% { transform: scale(.9); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ojo-btn * { animation: none !important; transition-duration: .01s !important; }
+  }
+  /* ======================================================================== */
+</style>
+</head>
+<body>
+
+<!-- ===================== COMPONENTE (copiar desde acá) ===================== -->
+<button type="button" class="ojo-btn" aria-label="Apuntar">
+  <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <clipPath id="ojo-forma"><ellipse cx="200" cy="150" rx="150" ry="112"/></clipPath>
+    </defs>
+    <!-- Sombra -->
+    <ellipse cx="200" cy="282" rx="110" ry="10" fill="#000" opacity=".08"/>
+    <!-- Blanco del ojo -->
+    <ellipse cx="200" cy="150" rx="150" ry="112" fill="#ffffff"/>
+    <g clip-path="url(#ojo-forma)">
+      <!-- Sombreado interno -->
+      <ellipse cx="200" cy="172" rx="150" ry="112" fill="none" stroke="#e7e1f0" stroke-width="22"/>
+      <!-- Iris + pupila (se mueven juntos) -->
+      <g class="iris">
+        <circle cx="200" cy="150" r="58" fill="#4f8fc0"/>
+        <circle cx="200" cy="150" r="58" fill="none" stroke="#2c5d85" stroke-width="7"/>
+        <circle cx="200" cy="150" r="40" fill="#6fb0dd" opacity=".55"/>
+        <circle class="pupila" cx="200" cy="150" r="28" fill="#1d1a26"/>
+        <circle cx="222" cy="128" r="12" fill="#fff"/>
+        <circle cx="181" cy="171" r="5" fill="#fff" opacity=".85"/>
+      </g>
+      <!-- Párpado (parpadeo) -->
+      <rect class="parpado" x="40" y="30" width="320" height="250" fill="#f2c9a6"/>
+    </g>
+    <!-- Contorno -->
+    <ellipse cx="200" cy="150" rx="150" ry="112" fill="none" stroke="#1d1a26" stroke-width="10"/>
+    <!-- Pestañas -->
+    <g stroke="#1d1a26" stroke-width="10" stroke-linecap="round">
+      <path d="M110 62 L92 34"/><path d="M160 42 L154 12"/><path d="M240 42 L246 12"/><path d="M290 62 L308 34"/>
+    </g>
+  </svg>
+
+  <!-- Mira -->
+  <span class="mira" aria-hidden="true">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#e23b3b" stroke-linecap="round">
+        <circle class="anillo" cx="50" cy="50" r="30" stroke-width="5"/>
+        <path d="M50 2 V28 M50 72 V98 M2 50 H28 M72 50 H98" stroke-width="5"/>
+        <circle cx="50" cy="50" r="3.5" fill="#e23b3b" stroke="none"/>
+      </g>
+    </svg>
+  </span>
+</button>
+
+<script>
+  document.querySelectorAll('.ojo-btn').forEach(function (btn) {
+    var iris = btn.querySelector('.iris');
+    var mira = btn.querySelector('.mira');
+
+    function apuntar(x, y) {
+      var r = btn.getBoundingClientRect();
+      var px = x - r.left, py = y - r.top;
+      // La mira sigue al cursor
+      mira.style.left = px + 'px';
+      mira.style.top = py + 'px';
+      // El ojo mira hacia la mira (en unidades del SVG, con límite)
+      var escala = 400 / r.width;
+      var dx = (px * escala) - 200, dy = (py * escala) - 150;
+      var d = Math.hypot(dx, dy), max = 50;
+      if (d > max) { dx = dx / d * max; dy = dy / d * max; }
+      iris.style.transform = 'translate(' + dx + 'px,' + dy * 0.8 + 'px)';
+    }
+    function soltar() {
+      iris.style.transform = ''; mira.style.left = ''; mira.style.top = '';
+      btn.classList.remove('activa');
+    }
+    btn.addEventListener('pointermove', function (e) { apuntar(e.clientX, e.clientY); });
+    btn.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse') { btn.classList.add('activa'); apuntar(e.clientX, e.clientY); }
+    });
+    btn.addEventListener('pointerleave', soltar);
+    btn.addEventListener('pointercancel', soltar);
+  });
+</script>
+<!-- ======================================================================== -->
+
+</body>
+</html>
