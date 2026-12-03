@@ -152,6 +152,8 @@ h3 { line-height: 1.2; }
 .member-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: auto; padding-top: 24px; }
 .member-link { color: var(--ink); font-size: .78rem; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .member-link:hover { color: var(--saffron-dark); }
+.project-team .member-link { display: inline-block; margin-top: 18px; color: var(--paper-light); }
+.project-team .member-link:hover { color: var(--saffron); }
 .role { color: var(--saffron); font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .person-card h3, .join-card h3 { font-family: var(--serif); font-size: 1.8rem; font-weight: 600; }
 .person-card p:last-child, .join-card > p { color: #61707c; }
