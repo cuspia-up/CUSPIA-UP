@@ -9,177 +9,153 @@ const cardCatalog = {
   '12g': ['12 de oro', '12_oro.svg']
 };
 
-const replaySituations = [
-  {
-    title: 'Elegir cómo abrir una baza',
-    context: 'Marcador 1–0 · decisión 8 de 59 · Vale Cuatro',
-    score: [1, 0],
-    playerLabel: 'Vos · Sensible RA',
-    opponentLabel: 'Rival · Adaptativo con farol',
-    hand: ['1s', '2c', '6g'],
-    opponent: ['1g', '3s', '12g'],
-    tricks: [{ label: 'Baza 1', cards: [], result: 'Tu turno' }],
-    replayChoice: '1s',
-    replayActor: 'Sensible RA',
-    replayNote: 'Después de aceptar un Vale Cuatro, Sensible RA abrió con la carta más fuerte.',
-    policies: {
-      conservador: ['6g', 'Juega la carta más débil disponible y conserva el 1 de espada y el 2 de copa.', ['carta más débil', 'preserva fuerza']],
-      agresivo: ['1s', 'Juega siempre la carta de mayor jerarquía para maximizar la presión inmediata.', ['carta más fuerte', 'presión inmediata']],
-      sensible: ['1s', 'Al salir con una mano fuerte, la regla sensible abre con la carta de mayor jerarquía.', ['evalúa la mano', 'salida fuerte']],
-      adaptativo: ['1s', 'Sin una carta rival sobre la mesa, la regla económica abre con la más fuerte.', ['sólo información pública', 'continuación económica']]
-    }
-  },
-  {
-    title: 'Descartar ante una carta invencible',
-    context: 'Marcador 1–0 · decisión 9 de 59 · Vale Cuatro',
-    score: [1, 0],
-    playerLabel: 'Vos · Adaptativo con farol',
-    opponentLabel: 'Rival · Sensible RA',
-    hand: ['1g', '3s', '12g'],
-    opponent: ['2c', '6g'],
-    tricks: [{ label: 'Baza 1', cards: [['1s', 'Rival']], result: 'Tu turno' }],
-    replayChoice: '12g',
-    replayActor: 'Adaptativo con farol',
-    replayNote: 'El 1 de espada no puede superarse: el adaptativo descartó su carta más débil.',
-    policies: {
-      conservador: ['12g', 'Como ninguna carta puede ganar, descarta la de menor jerarquía.', ['baza perdida', 'descarte más débil']],
-      agresivo: ['3s', 'Juega la carta más fuerte disponible aunque no pueda superar el 1 de espada.', ['carta más fuerte', 'presión constante']],
-      sensible: ['12g', 'Detecta que no existe una respuesta ganadora y preserva sus cartas más fuertes.', ['lee la carta pública', 'descarte más débil']],
-      adaptativo: ['12g', 'Sin una carta suficiente para ganar, la regla económica descarta la más débil.', ['sólo información pública', 'preserva recursos']]
-    }
-  },
-  {
-    title: 'Ganar gastando lo mínimo',
-    context: 'Marcador 1–0 · decisión 11 de 59 · Vale Cuatro',
-    score: [1, 0],
-    playerLabel: 'Vos · Adaptativo con farol',
-    opponentLabel: 'Rival · Sensible RA',
-    hand: ['1g', '3s'],
-    opponent: ['2c'],
-    tricks: [
-      { label: 'Baza 1', cards: [['1s', 'Rival'], ['12g', 'Vos']], result: 'Gana el rival' },
-      { label: 'Baza 2', cards: [['6g', 'Rival']], result: 'Tu turno' }
-    ],
-    replayChoice: '1g',
-    replayActor: 'Adaptativo con farol',
-    replayNote: 'El adaptativo superó el 6 de oro con la carta ganadora de menor jerarquía.',
-    policies: {
-      conservador: ['1g', 'Juega la carta más débil disponible; en esta situación también alcanza para ganar.', ['carta más débil', 'gana la baza']],
-      agresivo: ['3s', 'Responde con la carta más fuerte sin reservarla para la tercera baza.', ['carta más fuerte', 'sin ahorro']],
-      sensible: ['1g', 'Como perdió la primera baza, busca ganar ésta con la carta mínima que supera al 6.', ['resultado previo', 'mínima carta ganadora']],
-      adaptativo: ['1g', 'La continuación económica elige la carta más barata que todavía gana la baza.', ['información pública', 'mínima carta suficiente']]
-    }
-  }
-];
+const gameSituation = {
+  humanHand: ['1s', '2c', '6g'],
+  botHand: ['1g', '3s', '12g']
+};
 
-let replayIndex = 0;
-let selectedPolicy = 'sensible';
-let selectedCard = null;
+const cardStrength = {
+  '1s': 14,
+  '3s': 10,
+  '2c': 9,
+  '1g': 8,
+  '12g': 5,
+  '6g': 3
+};
+
+const opponentPolicies = {
+  conservador: {
+    name: 'Conservador',
+    hint: 'Juega siempre la carta de menor jerarquía que conserva en su mano.',
+    choose: () => '12g',
+    explain: (humanCard) => `No intenta superar ${cardCatalog[humanCard][0]}; su regla selecciona siempre la carta más débil disponible.`,
+    signals: ['carta más débil', 'no evalúa la jugada rival']
+  },
+  agresivo: {
+    name: 'Agresivo',
+    hint: 'Responde siempre con su carta más fuerte, aunque no sea necesario.',
+    choose: () => '3s',
+    explain: () => 'Su regla no ahorra cartas: responde con el 3 de espada, la carta más fuerte que conserva.',
+    signals: ['carta más fuerte', 'presión máxima']
+  },
+  sensible: {
+    name: 'Sensible',
+    hint: 'Busca ganar la baza usando la carta suficiente de menor jerarquía.',
+    choose: (humanCard) => ({ '1s': '12g', '2c': '3s', '6g': '12g' })[humanCard],
+    explain: (humanCard, botCard) => {
+      if (humanCard === '1s') return 'No puede superar el 1 de espada, por eso descarta su carta más débil y preserva el 3.';
+      return `${cardCatalog[botCard][0]} es la carta de menor jerarquía que todavía supera tu ${cardCatalog[humanCard][0]}.`;
+    },
+    signals: ['lee la carta pública', 'mínima carta suficiente']
+  },
+  adaptativo: {
+    name: 'Adaptativo',
+    hint: 'Usa una continuación económica: gana con lo mínimo o descarta lo más débil.',
+    choose: (humanCard) => ({ '1s': '12g', '2c': '3s', '6g': '12g' })[humanCard],
+    explain: (humanCard, botCard) => {
+      if (humanCard === '1s') return 'La baza ya no puede ganarse; la continuación económica descarta el 12 de oro y conserva fuerza futura.';
+      return `La continuación económica responde con ${cardCatalog[botCard][0]}: es la opción más barata que gana la baza.`;
+    },
+    signals: ['sólo información pública', 'preserva recursos']
+  }
+};
+
+let selectedOpponent = 'sensible';
+let humanChoice = null;
 
 const replayRoot = document.querySelector('.replay-lab');
-const replayTitle = document.querySelector('[data-replay-title]');
-const replayContext = document.querySelector('[data-replay-context]');
-const replayCount = document.querySelector('[data-replay-count]');
 const opponentHand = document.querySelector('[data-opponent-hand]');
 const playerHand = document.querySelector('[data-player-hand]');
-const replayTricks = document.querySelector('[data-replay-tricks]');
-const policyAction = document.querySelector('[data-policy-action]');
-const policyDescription = document.querySelector('[data-policy-description]');
-const policySignals = document.querySelector('[data-policy-signals]');
-const choiceLabel = document.querySelector('[data-choice-label]');
+const playArea = document.querySelector('[data-play-area]');
+const botAction = document.querySelector('[data-bot-action]');
+const botExplanation = document.querySelector('[data-bot-explanation]');
+const botSignals = document.querySelector('[data-bot-signals]');
+const gameResultLabel = document.querySelector('[data-game-result-label]');
+const botHint = document.querySelector('[data-bot-hint]');
+const gameReset = document.querySelector('[data-game-reset]');
+const playerInstruction = document.querySelector('[data-player-instruction]');
+const opponentInstruction = document.querySelector('[data-opponent-instruction]');
 
 const cardImage = (code, className = '') => {
   const [name, file] = cardCatalog[code];
   return `<img class="truco-card ${className}" src="../../assets/truco/cards/${file}" alt="${name}" />`;
 };
 
-function renderPolicyResult() {
-  if (!replayRoot) return;
-  const situation = replaySituations[replayIndex];
-  const [recommendation, description, signals] = situation.policies[selectedPolicy];
-  const recommendationName = cardCatalog[recommendation][0];
-
-  if (!selectedCard) {
-    choiceLabel.textContent = 'Tu turno';
-    policyAction.textContent = 'Elegí una carta';
-    policyDescription.textContent = `Después de elegir, vas a compararla con la recomendación de la política ${selectedPolicy}.`;
-    policySignals.innerHTML = '<span>estado real del replay</span><span>información pública</span>';
-    replayRoot.dataset.choice = 'pending';
-    return;
-  }
-
-  const matches = selectedCard === recommendation;
-  choiceLabel.textContent = matches ? 'Coincide con la política' : 'La política elegiría otra carta';
-  policyAction.textContent = recommendationName;
-  policyDescription.textContent = description;
-  policySignals.innerHTML = signals.map((signal) => `<span>${signal}</span>`).join('');
-  replayRoot.dataset.choice = matches ? 'match' : 'different';
+function hiddenCards(count) {
+  return Array.from({ length: count }, () => '<span class="card-back" aria-label="Carta rival oculta"></span>').join('');
 }
 
-function renderReplaySituation() {
-  if (!replayRoot) return;
-  const situation = replaySituations[replayIndex];
-  selectedCard = null;
-  replayTitle.textContent = situation.title;
-  replayContext.textContent = situation.context;
-  replayCount.textContent = `${replayIndex + 1} de ${replaySituations.length}`;
-  document.querySelector('[data-score-us]').textContent = situation.score[0];
-  document.querySelector('[data-score-them]').textContent = situation.score[1];
-  document.querySelector('[data-player-label]').textContent = situation.playerLabel;
-  document.querySelector('[data-opponent-label]').textContent = situation.opponentLabel;
-  document.querySelector('[data-replay-action]').textContent = `${situation.replayActor} jugó ${cardCatalog[situation.replayChoice][0]}.`;
-  document.querySelector('[data-replay-note]').textContent = situation.replayNote;
+function trickWinner(humanCard, botCard) {
+  if (cardStrength[humanCard] === cardStrength[botCard]) return 'Parda';
+  return cardStrength[humanCard] > cardStrength[botCard] ? 'Ganás la baza' : 'El bot gana la baza';
+}
 
-  opponentHand.innerHTML = situation.opponent.map((code) => cardImage(code, 'replay-card-static')).join('');
-  playerHand.innerHTML = situation.hand.map((code) => {
+function renderGame() {
+  if (!replayRoot) return;
+  const policy = opponentPolicies[selectedOpponent];
+  document.querySelector('[data-opponent-label]').textContent = `Bot rival · ${policy.name}`;
+  botHint.textContent = policy.hint;
+  opponentHand.innerHTML = hiddenCards(humanChoice ? 2 : 3);
+  playerInstruction.textContent = humanChoice ? 'cartas restantes' : 'elegí qué jugar';
+  opponentInstruction.textContent = humanChoice ? '2 cartas ocultas' : '3 cartas ocultas';
+  playerHand.innerHTML = gameSituation.humanHand.filter((code) => code !== humanChoice).map((code) => {
     const [name] = cardCatalog[code];
-    return `<button type="button" class="replay-card-choice" data-card-choice="${code}" aria-label="Elegir ${name}">${cardImage(code)}<span>${name}</span></button>`;
+    return `<button type="button" class="replay-card-choice" data-card-choice="${code}" aria-label="Jugar ${name}" aria-pressed="false" ${humanChoice ? 'disabled' : ''}>${cardImage(code)}<span>${name}</span></button>`;
   }).join('');
-  replayTricks.innerHTML = situation.tricks.map((trick) => `
-    <div class="replay-trick">
-      <span>${trick.label}</span>
-      <div>${trick.cards.length ? trick.cards.map(([code, owner]) => `<figure>${cardImage(code, 'replay-card-played')}<figcaption>${owner}</figcaption></figure>`).join('') : '<em>Sin cartas jugadas</em>'}</div>
-      <strong>${trick.result}</strong>
-    </div>
-  `).join('');
+
+  if (!humanChoice) {
+    replayRoot.dataset.gameState = 'ready';
+    playArea.innerHTML = '<div class="game-empty"><span>Baza 1</span><strong>Todavía no hay cartas en mesa</strong><p>Elegí una de tus cartas para que responda el bot.</p></div>';
+    gameResultLabel.textContent = 'Tu turno';
+    botAction.textContent = 'Elegí una carta';
+    botExplanation.textContent = 'El bot responderá después de observar únicamente la carta que pongas sobre la mesa.';
+    botSignals.innerHTML = '<span>mano rival oculta</span><span>primera baza</span>';
+    gameReset.disabled = true;
+  } else {
+    const botCard = policy.choose(humanChoice);
+    const outcome = trickWinner(humanChoice, botCard);
+    replayRoot.dataset.gameState = 'resolved';
+    playArea.innerHTML = `
+      <div class="game-table-cards">
+        <figure>${cardImage(botCard, 'replay-card-played')}<figcaption>${policy.name}</figcaption></figure>
+        <figure>${cardImage(humanChoice, 'replay-card-played')}<figcaption>Tu jugada</figcaption></figure>
+      </div>
+      <strong class="game-outcome">${outcome}</strong>
+    `;
+    gameResultLabel.textContent = 'El bot responde';
+    botAction.textContent = cardCatalog[botCard][0];
+    botExplanation.textContent = policy.explain(humanChoice, botCard);
+    botSignals.innerHTML = policy.signals.map((signal) => `<span>${signal}</span>`).join('');
+    gameReset.disabled = false;
+  }
 
   playerHand.querySelectorAll('[data-card-choice]').forEach((button) => {
     button.addEventListener('click', () => {
-      selectedCard = button.dataset.cardChoice;
-      playerHand.querySelectorAll('[data-card-choice]').forEach((item) => {
-        const selected = item === button;
-        item.classList.toggle('is-selected', selected);
-        item.setAttribute('aria-pressed', String(selected));
-      });
-      renderPolicyResult();
+      humanChoice = button.dataset.cardChoice;
+      renderGame();
     });
   });
-  renderPolicyResult();
 }
 
-document.querySelectorAll('.replay-lab [data-policy]').forEach((button) => {
+document.querySelectorAll('.replay-lab [data-opponent]').forEach((button) => {
   button.addEventListener('click', () => {
-    selectedPolicy = button.dataset.policy;
-    document.querySelectorAll('.replay-lab [data-policy]').forEach((item) => {
+    selectedOpponent = button.dataset.opponent;
+    humanChoice = null;
+    document.querySelectorAll('.replay-lab [data-opponent]').forEach((item) => {
       const selected = item === button;
       item.classList.toggle('is-active', selected);
       item.setAttribute('aria-pressed', String(selected));
     });
-    renderPolicyResult();
+    renderGame();
   });
 });
 
-document.querySelector('[data-replay-prev]')?.addEventListener('click', () => {
-  replayIndex = (replayIndex - 1 + replaySituations.length) % replaySituations.length;
-  renderReplaySituation();
+gameReset?.addEventListener('click', () => {
+  humanChoice = null;
+  renderGame();
 });
 
-document.querySelector('[data-replay-next]')?.addEventListener('click', () => {
-  replayIndex = (replayIndex + 1) % replaySituations.length;
-  renderReplaySituation();
-});
-
-renderReplaySituation();
+renderGame();
 
 const botData = {
   'adaptativo-sin': ['Adaptativo sin farol', 'Modela el comportamiento observado del rival y estima la probabilidad de ganar, pero prohíbe apuestas agresivas con manos débiles.', '75,17 %', '+14,04', '22,79', 'Fue la política con mejor tasa global, aunque su intervalo de confianza se superpone con el del adaptativo con farol.'],

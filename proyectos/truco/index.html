@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../../styles.css?v=7" />
+    <link rel="stylesheet" href="../../styles.css?v=8" />
     <script src="../../script.js" defer></script>
     <script src="./truco.js" defer></script>
   </head>
@@ -75,69 +75,64 @@
       <section class="section decision-lab" aria-labelledby="decision-title">
         <div class="section-shell">
           <div class="heading-row decision-heading">
-            <div><p class="eyebrow">Replay interactivo</p><h2 id="decision-title">Entrá en una decisión real.</h2></div>
-            <p>Elegí una carta y compará tu jugada con cuatro políticas sobre momentos extraídos de una partida reproducible.</p>
+            <div><p class="eyebrow">Jugá contra una heurística</p><h2 id="decision-title">Vos decidís. El bot responde.</h2></div>
+            <p>Elegí un rival y jugá una carta. La respuesta se calcula con la misma regla heurística usada en el experimento.</p>
           </div>
 
-          <div class="replay-lab">
+          <div class="replay-lab human-game" data-game-state="ready">
             <header class="replay-toolbar">
               <div>
-                <p class="replay-kicker">Adaptativo con farol vs. Sensible RA · semilla 7</p>
-                <h3 data-replay-title>Elegir cómo abrir una baza</h3>
-                <p data-replay-context>Marcador 1–0 · decisión 8 de 59 · Vale Cuatro</p>
+                <p class="replay-kicker">Situación controlada · reparto de la semilla 7</p>
+                <h3>Vale Cuatro en juego</h3>
+                <p>Primera baza · sos mano · el bot todavía no conoce tu carta</p>
               </div>
-              <div class="replay-nav" aria-label="Cambiar situación">
-                <button type="button" data-replay-prev>Anterior</button>
-                <span data-replay-count>1 de 3</span>
-                <button type="button" data-replay-next>Siguiente</button>
-              </div>
+              <span class="game-stake">4 puntos</span>
             </header>
 
             <div class="replay-grid">
               <div class="replay-table" aria-label="Estado de la partida">
                 <div class="replay-seat replay-seat-opponent">
-                  <div class="replay-seat-label"><span data-opponent-label>Rival · Adaptativo con farol</span><small>cartas reveladas para explicar</small></div>
+                  <div class="replay-seat-label"><span data-opponent-label>Bot rival · Sensible</span><small data-opponent-instruction>3 cartas ocultas</small></div>
                   <div class="replay-hand" data-opponent-hand></div>
                 </div>
 
-                <div class="replay-tricks" data-replay-tricks></div>
+                <div class="replay-tricks game-play-area" data-play-area></div>
 
                 <div class="replay-seat replay-seat-player">
-                  <div class="replay-seat-label"><span data-player-label>Vos · Sensible RA</span><small>elegí una carta</small></div>
+                  <div class="replay-seat-label"><span>Tu mano</span><small data-player-instruction>elegí qué jugar</small></div>
                   <div class="replay-hand replay-hand-choice" data-player-hand></div>
                 </div>
               </div>
 
               <aside class="replay-console">
-                <div class="replay-score" aria-label="Marcador"><span>Adaptativo <strong data-score-us>1</strong></span><i>—</i><span><strong data-score-them>0</strong> Sensible</span></div>
+                <div class="replay-score" aria-label="Marcador"><span>Visitante <strong>0</strong></span><i>—</i><span><strong>1</strong> Bot</span></div>
 
                 <div class="replay-policy-block">
-                  <p class="result-label">Política para comparar</p>
-                  <div class="policy-picker" role="group" aria-label="Elegir política">
-                    <button type="button" data-policy="conservador">Conservador</button>
-                    <button type="button" data-policy="agresivo">Agresivo</button>
-                    <button type="button" data-policy="sensible" class="is-active" aria-pressed="true">Sensible</button>
-                    <button type="button" data-policy="adaptativo">Adaptativo</button>
+                  <p class="result-label">Elegí tu rival</p>
+                  <div class="policy-picker" role="group" aria-label="Elegir bot rival">
+                    <button type="button" data-opponent="conservador">Conservador</button>
+                    <button type="button" data-opponent="agresivo">Agresivo</button>
+                    <button type="button" data-opponent="sensible" class="is-active" aria-pressed="true">Sensible</button>
+                    <button type="button" data-opponent="adaptativo">Adaptativo</button>
                   </div>
+                  <p class="bot-profile-hint" data-bot-hint>Busca ganar la baza usando la carta suficiente de menor jerarquía.</p>
                 </div>
 
                 <div class="policy-result" aria-live="polite">
-                  <p class="result-label" data-choice-label>Tu turno</p>
-                  <p class="result-action" data-policy-action>Elegí una carta</p>
-                  <p data-policy-description>Después de tu elección vas a ver si coincide con la regla de la política seleccionada.</p>
-                  <div class="policy-signals" data-policy-signals><span>estado real del replay</span><span>información pública</span></div>
+                  <p class="result-label" data-game-result-label>Tu turno</p>
+                  <p class="result-action" data-bot-action>Elegí una carta</p>
+                  <p data-bot-explanation>El bot responderá después de observar únicamente la carta que pongas sobre la mesa.</p>
+                  <div class="policy-signals" data-bot-signals><span>mano rival oculta</span><span>primera baza</span></div>
                 </div>
 
-                <div class="replay-record">
-                  <span>Qué ocurrió en el replay</span>
-                  <strong data-replay-action>Sensible RA jugó 1 de espada.</strong>
-                  <p data-replay-note>La partida continúa desde esa acción registrada.</p>
+                <div class="game-actions">
+                  <button type="button" class="game-reset" data-game-reset disabled>Probar otra carta</button>
+                  <a class="replay-full-link" href="./replays/adaptativo-farol-vs-sensible-ra-seed-7.html" target="_blank" rel="noreferrer">Ver el replay original</a>
                 </div>
-                <a class="replay-full-link" href="./replays/adaptativo-farol-vs-sensible-ra-seed-7.html" target="_blank" rel="noreferrer">Ver la partida completa</a>
               </aside>
             </div>
           </div>
-          <p class="method-note inverse">Vista explicativa: revelamos las cartas del rival para comprender la situación. Las recomendaciones se calculan sólo con la mano propia y la información pública, como en el experimento.</p>
+          <p class="method-note inverse">La situación proviene de un replay real. Al cambiar el bot mantenemos reparto, puntaje y apuesta constantes; sólo cambia la política de respuesta. La mano rival permanece oculta para el visitante.</p>
         </div>
       </section>
 

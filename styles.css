@@ -314,6 +314,7 @@ h3 { line-height: 1.2; }
 .replay-toolbar h3 { margin: 2px 0 3px; font: 600 1.55rem var(--serif); }
 .replay-toolbar p { margin: 0; color: var(--mist); font-size: .76rem; }
 .replay-toolbar .replay-kicker { color: var(--saffron); font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+.game-stake { flex: 0 0 auto; padding: 8px 12px; border: 1px solid var(--saffron); color: var(--saffron); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
 .replay-nav { display: flex; align-items: center; gap: 11px; }
 .replay-nav button { min-height: 40px; padding: 8px 13px; border: 1px solid rgba(255,255,255,.25); background: transparent; color: var(--paper-light); font: 700 .74rem var(--sans); cursor: pointer; }
 .replay-nav button:hover { border-color: var(--saffron); color: var(--saffron); }
@@ -332,6 +333,8 @@ h3 { line-height: 1.2; }
 .replay-card-choice { position: relative; min-width: 88px; padding: 7px 7px 8px; border: 1px solid transparent; background: transparent; color: rgba(255,255,255,.7); font: 600 .66rem var(--sans); cursor: pointer; transition: transform .18s ease, border-color .18s ease, background .18s ease; }
 .replay-card-choice:hover { transform: translateY(-7px); border-color: rgba(255,255,255,.28); }
 .replay-card-choice.is-selected { transform: translateY(-9px); border-color: var(--saffron); background: rgba(235,183,64,.1); color: var(--paper-light); }
+.replay-card-choice:disabled { cursor: default; }
+.human-game[data-game-state="resolved"] .replay-card-choice:not(.is-selected) { opacity: .38; }
 .replay-card-choice .truco-card { margin: 0 auto 7px; }
 .replay-card-choice span { display: block; }
 .replay-card-static { opacity: .94; }
@@ -349,6 +352,7 @@ h3 { line-height: 1.2; }
 .replay-score strong { margin-inline: 5px; color: var(--paper-light); font: 600 1.45rem var(--serif); }
 .replay-score i { color: rgba(255,255,255,.35); font-style: normal; }
 .replay-policy-block { padding-top: 24px; }
+.bot-profile-hint { min-height: 42px; margin: 12px 0 0; color: var(--mist); font-size: .82rem; line-height: 1.5; }
 .policy-picker { display: flex; flex-wrap: wrap; gap: 8px; }
 .policy-picker button, .profile-tabs button { padding: 9px 12px; border: 1px solid rgba(255,255,255,.24); background: transparent; color: var(--mist); font: 700 .76rem var(--sans); cursor: pointer; }
 .policy-picker button:hover, .policy-picker button.is-active, .profile-tabs button:hover, .profile-tabs button.is-active { border-color: var(--saffron); background: var(--saffron); color: var(--ink-deep); }
@@ -365,6 +369,20 @@ h3 { line-height: 1.2; }
 .replay-record strong { display: block; margin-top: 6px; color: var(--paper-light); font: 600 1.08rem var(--serif); }
 .replay-record p { margin: 5px 0 0; color: var(--mist); font-size: .72rem; }
 .replay-full-link { align-self: flex-start; color: var(--saffron); font-size: .75rem; font-weight: 700; text-underline-offset: 4px; }
+.human-game .game-play-area { width: min(390px,90%); min-height: 210px; margin: auto; display: grid; place-items: center; align-content: center; gap: 16px; border: 1px solid rgba(255,255,255,.13); background: rgba(5,24,19,.2); text-align: center; }
+.game-empty { padding: 24px; }
+.game-empty span { display: block; color: rgba(255,255,255,.52); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+.game-empty strong { display: block; margin-top: 18px; color: var(--paper-light); font: 600 1.25rem var(--serif); }
+.game-empty p { margin: 8px 0 0; color: rgba(255,255,255,.58); font-size: .82rem; }
+.card-back { width: 72px; aspect-ratio: .667; display: block; border: 5px solid #efe0bc; border-radius: 7px; background: repeating-linear-gradient(45deg,#25463b 0 6px,#a95f35 6px 10px); box-shadow: 0 8px 8px rgba(0,0,0,.24); }
+.game-table-cards { display: flex; align-items: flex-start; justify-content: center; gap: 24px; }
+.game-table-cards figure { margin: 0; }
+.game-table-cards .replay-card-played { width: 70px; }
+.game-table-cards figcaption { margin-top: 6px; color: rgba(255,255,255,.62); font-size: .72rem; }
+.game-outcome { color: var(--saffron); font: 600 1.25rem var(--serif); }
+.game-actions { padding-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 18px; border-top: 1px solid rgba(255,255,255,.16); }
+.game-reset { min-height: 40px; padding: 9px 13px; border: 1px solid var(--saffron); background: var(--saffron); color: var(--ink-deep); font: 700 .76rem var(--sans); cursor: pointer; }
+.game-reset:disabled { border-color: rgba(255,255,255,.18); background: transparent; color: rgba(255,255,255,.35); cursor: default; }
 .decision-lab .method-note.inverse { color: var(--mist); }
 .method-note { margin: 22px 0 0; color: #657382; font-size: .76rem; }
 .bot-results-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 70px; align-items: start; }
@@ -495,11 +513,13 @@ h3 { line-height: 1.2; }
   .replay-console { min-height: 540px; padding: 26px 20px; }
   .replay-hand { min-height: 116px; gap: 2px; }
   .replay-hand .truco-card { width: 62px; }
+  .card-back { width: 62px; }
   .replay-hand-choice { min-height: 150px; }
   .replay-card-choice { min-width: 76px; padding-inline: 4px; }
   .replay-card-played { width: 47px; }
   .replay-trick { min-height: 170px; padding: 10px 5px; }
   .replay-seat-label { flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+  .game-actions { align-items: flex-start; flex-direction: column; }
   .bot-row { grid-template-columns: 120px 1fr 60px; gap: 8px; padding-inline: 4px; }
   .bot-detail { padding: 26px 20px; }
   .bot-detail dl { grid-template-columns: 1fr; }
