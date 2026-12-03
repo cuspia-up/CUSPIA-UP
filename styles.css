@@ -144,12 +144,13 @@ h3 { line-height: 1.2; }
 .student-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .student-card { display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--paper-light); }
 .student-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 35%; }
-.student-photo-maxi { object-position: 50% 59%; }
+.student-photo-maxi { object-position: 50% 50%; }
 .student-photo-celes { object-position: 50% 30%; }
 .student-card-content { display: flex; flex: 1; flex-direction: column; padding: 25px; }
 .student-card h3 { margin: 7px 0 15px; font-family: var(--serif); font-size: 1.7rem; font-weight: 600; line-height: 1.02; }
 .student-card-content > p:not(.role) { margin: 0; color: #52616e; line-height: 1.65; }
-.member-link { align-self: flex-start; margin-top: auto; padding-top: 24px; color: var(--ink); font-size: .78rem; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.member-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: auto; padding-top: 24px; }
+.member-link { color: var(--ink); font-size: .78rem; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .member-link:hover { color: var(--saffron-dark); }
 .role { color: var(--saffron); font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .person-card h3, .join-card h3 { font-family: var(--serif); font-size: 1.8rem; font-weight: 600; }
