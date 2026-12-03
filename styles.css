@@ -147,7 +147,7 @@ h3 { line-height: 1.2; }
 .student-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .student-card { display: flex; flex-direction: column; overflow: hidden; border: 0; background: var(--paper-light); box-shadow: 0 16px 34px rgba(16,31,51,.09); }
 .student-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 35%; }
-.student-photo-maxi { object-position: 50% 42%; transform: scale(1.1); transform-origin: 50% 28%; }
+.student-photo-maxi { object-position: center; }
 .student-photo-celes { object-position: 50% 30%; }
 .student-card-content { display: flex; flex: 1; flex-direction: column; padding: 25px; }
 .student-card h3 { margin: 7px 0 15px; font-family: var(--serif); font-size: 1.7rem; font-weight: 600; line-height: 1.02; }
