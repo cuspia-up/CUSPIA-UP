@@ -84,7 +84,7 @@ h3 { line-height: 1.2; }
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 65px 95px; }
 .about-copy .lead { margin-top: 0; color: var(--ink); font-family: var(--serif); font-size: 1.7rem; line-height: 1.35; }
 .about-copy p:last-child { color: #52606c; }
-.research-areas { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+.research-areas { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
 .research-areas article { min-height: 245px; padding: 30px 26px 24px; border: 1px solid rgba(25, 44, 70, .12); background: var(--paper-light); box-shadow: 0 12px 30px rgba(16, 31, 51, .07); }
 .research-areas span, .project-number { color: var(--saffron); font-size: .9rem; font-weight: 700; }
 .research-areas h3 { margin: 42px 0 12px; font-family: var(--serif); font-size: 1.4rem; font-weight: 600; }
