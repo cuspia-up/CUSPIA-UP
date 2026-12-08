@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="description" content="CORA: aplicación móvil de prevención y autocuidado cardiovascular desarrollada por la UNSAM y el Hospital Mercante, con un asistente que responde solo con guías aprobadas." /><meta name="theme-color" content="#192c46" />
+    <title>CORA | CUSPIA UP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /><link rel="stylesheet" href="../../styles.css?v=14" /><script src="../../script.js" defer></script>
+    <style>
+      /* Estilos propios de esta página (prefijo ac-). Usan las variables de styles.css. */
+      :root { --ac-green: #3f7d5a; --ac-amber: #c98a1f; --ac-red: #b4473a; --ac-muted: #62707d; }
+      .ac-section { padding-block: 104px; border-bottom: 1px solid var(--line); }
+      .ac-section.alt { background: var(--paper-light); }
+      .ac-head { display: grid; grid-template-columns: .72fr 1.28fr; gap: 90px; align-items: end; margin-bottom: 56px; }
+      .ac-head > * { min-width: 0; }
+      .ac-head h2 { font-size: clamp(2.4rem, 4vw, 3.8rem); }
+      .ac-head > p { margin: 0; color: var(--ac-muted); max-width: 640px; }
+      .ac-narrative p { margin-top: 0; color: #47515c; }
+      .ac-narrative p.big { color: var(--ink); font: 500 clamp(1.25rem, 2vw, 1.6rem)/1.4 var(--serif); }
+      .ac-focus:focus-visible, .ac-tab:focus-visible, .ac-q:focus-visible, .ac-range:focus-visible, .ac-yn input:focus-visible + span { outline: 2px solid var(--saffron); outline-offset: 2px; }
+
+      /* Cifras */
+      .ac-stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+      .ac-stat { padding: 30px 28px 26px 0; }
+      .ac-stat + .ac-stat { padding-left: 28px; border-left: 1px solid var(--line); }
+      .ac-stat strong { display: block; color: var(--ink); font: 600 clamp(2.6rem, 4.5vw, 3.8rem)/1 var(--serif); }
+      .ac-stat span { display: block; margin-top: 10px; color: var(--ac-muted); font-size: .9rem; line-height: 1.45; }
+      .ac-note { margin: 18px 0 0; color: #7a8692; font-size: .76rem; }
+
+      /* Tres ideas */
+      .ac-ideas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .ac-ideas li { padding: 30px 26px 26px; border: 1px solid rgba(25,44,70,.12); background: #fff; box-shadow: 0 12px 30px rgba(16,31,51,.06); }
+      .ac-ideas span { color: var(--saffron); font-weight: 700; font-size: .9rem; }
+      .ac-ideas h3 { font: 600 1.45rem/1.15 var(--serif); margin: 30px 0 10px; }
+      .ac-ideas p { margin: 0; color: var(--ac-muted); font-size: .9rem; line-height: 1.5; }
+
+      /* Recorrido: pestañas + teléfono */
+      .ac-tour { display: grid; grid-template-columns: 1.1fr .9fr; gap: 70px; align-items: start; }
+      .ac-tour > * { min-width: 0; }
+      .ac-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+      .ac-tab { font: 600 .84rem var(--sans); color: var(--ink); background: transparent; border: 1px solid var(--line); padding: 10px 15px; cursor: pointer; }
+      .ac-tab:hover { border-color: var(--ink); }
+      .ac-tab[aria-selected="true"] { background: var(--ink); color: var(--paper-light); border-color: var(--ink); }
+      .ac-panel h3 { font: 600 2rem/1.1 var(--serif); margin-bottom: 14px; }
+      .ac-panel p { color: #47515c; margin-top: 0; }
+      .ac-panel ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+      .ac-panel li { padding: 12px 0 12px 26px; border-bottom: 1px solid var(--line); position: relative; font-size: .94rem; color: #3d4752; }
+      .ac-panel li::before { content: ""; position: absolute; left: 2px; top: 21px; width: 9px; height: 9px; border-radius: 50%; background: var(--saffron); }
+      .ac-tag { display: inline-block; margin-top: 18px; font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #6a7784; }
+
+      /* Capturas reales de la app dentro de un marco de teléfono */
+      .ac-phone { justify-self: center; width: min(100%, 290px); margin: 0; background: var(--ink-deep); border-radius: 42px; padding: 9px; box-shadow: 0 30px 60px rgba(16,31,51,.18); position: sticky; top: 30px; }
+      .ac-phone img { display: block; width: 100%; height: auto; aspect-ratio: 600 / 1304; border-radius: 34px; background: #f7f4ee; }
+      .ac-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; flex: none; }
+      .ac-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; margin-top: 56px; padding-top: 48px; border-top: 1px solid var(--line); }
+      .ac-gallery figure { margin: 0; }
+      .ac-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 600 / 1304; border-radius: 26px; border: 6px solid var(--ink-deep); background: #f7f4ee; box-shadow: 0 18px 36px rgba(16,31,51,.12); }
+      .ac-gallery figcaption { margin-top: 14px; color: var(--ac-muted); font-size: .86rem; line-height: 1.45; }
+      .ac-gallery figcaption strong { display: block; color: var(--ink); font: 600 1.15rem var(--serif); margin-bottom: 2px; }
+      .ac-gallery-title { grid-column: 1 / -1; margin: 0 0 -8px; }
+
+      /* Semáforo */
+      .ac-sem { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); background: var(--paper-light); }
+      .ac-sem > * { min-width: 0; padding: 38px; }
+      .ac-sem > * + * { border-left: 1px solid var(--line); }
+      .ac-field { margin-bottom: 30px; }
+      .ac-field label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; color: var(--ink); font-weight: 600; font-size: .92rem; margin-bottom: 10px; }
+      .ac-field output { font: 600 2.2rem/1 var(--serif); color: var(--ink); white-space: nowrap; }
+      .ac-field output small { font: 500 .78rem var(--sans); color: #7a8692; margin-left: 4px; }
+      .ac-range { width: 100%; accent-color: var(--ink); }
+      .ac-scale { display: flex; justify-content: space-between; color: #8a95a0; font-size: .7rem; }
+      .ac-legend { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: .84rem; color: #47515c; }
+      .ac-legend li { display: flex; gap: 10px; align-items: center; }
+      .ac-lights { display: flex; gap: 14px; margin-bottom: 26px; }
+      .ac-light { width: 46px; height: 46px; border-radius: 50%; background: #dcd7cb; transition: background .25s, box-shadow .25s; }
+      .ac-light.on.g { background: var(--ac-green); box-shadow: 0 0 0 8px rgba(63,125,90,.15); }
+      .ac-light.on.y { background: var(--ac-amber); box-shadow: 0 0 0 8px rgba(201,138,31,.17); }
+      .ac-light.on.r { background: var(--ac-red); box-shadow: 0 0 0 8px rgba(180,71,58,.15); }
+      .ac-result h3 { font: 600 1.9rem/1.1 var(--serif); margin-bottom: 12px; }
+      .ac-result p { color: #47515c; margin: 0 0 14px; }
+      .ac-disclaimer { margin-top: 22px; padding: 14px 16px; border-left: 2px solid var(--saffron); background: rgba(212,154,50,.08); font-size: .82rem; color: #4f5d69; }
+
+      /* Asistente */
+      .ac-assist { display: grid; grid-template-columns: .9fr 1.1fr; gap: 60px; align-items: start; }
+      .ac-assist > * { min-width: 0; }
+      .ac-qs { display: grid; gap: 10px; }
+      .ac-q { text-align: left; font: 500 .95rem var(--sans); color: var(--ink); background: #fff; border: 1px solid var(--line); padding: 14px 16px; cursor: pointer; display: flex; justify-content: space-between; gap: 14px; }
+      .ac-q:hover { border-color: var(--ink); }
+      .ac-q[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 3px 0 0 var(--saffron); }
+      .ac-q small { color: #8a95a0; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; align-self: center; }
+      .ac-chat { border: 1px solid var(--line); background: #fff; min-height: 360px; display: flex; flex-direction: column; }
+      .ac-chat-head { padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: var(--ink); font-size: .9rem; }
+      .ac-chat-head span { color: #8a95a0; font-weight: 500; font-size: .74rem; }
+      .ac-log { padding: 20px 18px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+      .ac-msg { max-width: 88%; padding: 12px 14px; font-size: .92rem; line-height: 1.5; white-space: pre-line; }
+      .ac-msg.user { align-self: flex-end; background: var(--ink); color: var(--paper-light); }
+      .ac-msg.bot { align-self: flex-start; background: #f4f1ea; color: var(--charcoal); }
+      .ac-msg.bot.urgent { background: rgba(180,71,58,.09); border-left: 3px solid var(--ac-red); }
+      .ac-msg .lab { display: block; margin-bottom: 6px; font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ac-red); }
+      .ac-ref { display: block; margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(25,44,70,.12); font-size: .76rem; color: #6a7784; }
+      .ac-empty { margin: auto; color: #8a95a0; font-size: .88rem; text-align: center; max-width: 260px; }
+      .ac-layers { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+      .ac-layers li { padding: 24px 22px 0 0; }
+      .ac-layers li + li { padding-left: 22px; border-left: 1px solid var(--line); }
+      .ac-layers span { color: var(--saffron); font-weight: 700; font-size: .88rem; }
+      .ac-layers strong { display: block; color: var(--ink); font: 600 1.25rem/1.2 var(--serif); margin: 12px 0 6px; }
+      .ac-layers p { margin: 0; color: var(--ac-muted); font-size: .86rem; line-height: 1.5; }
+
+      /* Control de seguridad */
+      .ac-safety { display: grid; grid-template-columns: 1.1fr .9fr; gap: 60px; align-items: start; }
+      .ac-safety > * { min-width: 0; }
+      .ac-checks { border-top: 1px solid var(--line); margin: 0; padding: 0; list-style: none; }
+      .ac-check { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--ink); font-size: .95rem; }
+      .ac-yn { display: inline-flex; border: 1px solid var(--line); background: #fff; }
+      .ac-yn label { position: relative; cursor: pointer; }
+      .ac-yn input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
+      .ac-yn span { display: block; padding: 7px 14px; font-size: .8rem; font-weight: 600; color: var(--ink); }
+      .ac-yn label + label span { border-left: 1px solid var(--line); }
+      .ac-yn input:checked + span { background: var(--ink); color: var(--paper-light); }
+      .ac-verdict { padding: 30px; border: 1px solid var(--line); background: #fff; position: sticky; top: 30px; }
+      .ac-verdict .eyebrow { margin-bottom: 12px; }
+      .ac-verdict h3 { font: 600 1.8rem/1.12 var(--serif); margin-bottom: 12px; }
+      .ac-verdict p { color: #47515c; margin: 0; }
+      .ac-verdict[data-state="ok"] { border-top: 4px solid var(--ac-green); }
+      .ac-verdict[data-state="stop"] { border-top: 4px solid var(--ac-red); }
+      .ac-verdict[data-state="wait"] { border-top: 4px solid var(--mist); }
+      .ac-profiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 56px; }
+      .ac-profile { padding: 26px 24px; background: #fff; border: 1px solid rgba(25,44,70,.12); }
+      .ac-profile h3 { font: 600 1.35rem var(--serif); margin: 14px 0 8px; }
+      .ac-profile p { margin: 0; color: var(--ac-muted); font-size: .88rem; line-height: 1.5; }
+
+      /* Metodología */
+      .ac-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); }
+      .ac-step { padding: 26px 22px 26px 0; }
+      .ac-step + .ac-step { padding-left: 22px; border-left: 1px solid var(--line); }
+      .ac-step > span { color: var(--saffron); font-weight: 700; font-size: .88rem; }
+      .ac-step h3 { font: 600 1.3rem/1.15 var(--serif); margin: 14px 0 8px; }
+      .ac-step p { margin: 0 0 14px; color: var(--ac-muted); font-size: .86rem; line-height: 1.5; }
+      .ac-badge { display: inline-block; font-size: .66rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 9px; border: 1px solid currentColor; }
+      .ac-badge.done { color: var(--ac-green); }
+      .ac-badge.now { color: #8a5f12; background: rgba(212,154,50,.12); }
+      .ac-badge.next { color: #6a7784; }
+      .ac-stack { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 56px; }
+      .ac-stack div { padding-top: 18px; border-top: 2px solid var(--ink); }
+      .ac-stack strong { display: block; color: var(--ink); font: 600 1.2rem var(--serif); margin-bottom: 6px; }
+      .ac-stack p { margin: 0; color: var(--ac-muted); font-size: .86rem; line-height: 1.5; }
+
+      /* Ética */
+      .ac-ethics { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line); }
+      .ac-ethics div { padding: 24px 28px 24px 0; border-bottom: 1px solid var(--line); }
+      .ac-ethics div:nth-child(even) { padding-left: 28px; border-left: 1px solid var(--line); }
+      .ac-ethics strong { display: block; color: var(--ink); font: 600 1.3rem var(--serif); margin-bottom: 6px; }
+      .ac-ethics p { margin: 0; color: var(--ac-muted); font-size: .9rem; }
+
+      @media (max-width: 960px) {
+        .ac-head, .ac-tour, .ac-safety, .ac-assist { grid-template-columns: 1fr; gap: 40px; }
+        .ac-phone, .ac-verdict { position: static; }
+        .ac-steps, .ac-stack, .ac-layers { grid-template-columns: 1fr 1fr; }
+        .ac-step, .ac-step + .ac-step, .ac-layers li, .ac-layers li + li { padding: 22px 18px 22px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+        .ac-profiles, .ac-ideas { grid-template-columns: 1fr; }
+        .ac-gallery { grid-template-columns: 1fr 1fr; }
+      }
+      @media (max-width: 600px) {
+        .ac-section { padding-block: 70px; }
+        .ac-stats, .ac-sem, .ac-ethics, .ac-steps, .ac-stack, .ac-layers { grid-template-columns: 1fr; }
+        .ac-stat, .ac-stat + .ac-stat { padding: 22px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+        .ac-sem > * { padding: 26px 20px; }
+        .ac-sem > * + * { border-left: 0; border-top: 1px solid var(--line); }
+        .ac-ethics div, .ac-ethics div:nth-child(even) { padding: 20px 0; border-left: 0; }
+        .ac-check { grid-template-columns: 1fr; gap: 10px; }
+        .ac-yn { justify-self: start; }
+        .ac-ideas li { padding: 24px 20px; }
+        .ac-gallery { gap: 16px; }
+        .ac-gallery img { border-width: 4px; border-radius: 20px; }
+        .ac-phone { width: min(100%, 260px); }
+      }
+      @media (prefers-reduced-motion: reduce) { .ac-light { transition: none; } }
+    </style>
+  </head>
+  <body class="project-page">
+    <a class="skip-link" href="#contenido">Ir al contenido</a>
+    <header class="site-header"><div class="brand-group"><a class="brand" href="../../" aria-label="CUSPIA UP, inicio"><img class="brand-logo" src="../../assets/cuspia-logo.png" alt="CUSPIA" /></a><a class="up-brand" href="https://www.palermo.edu/ingenieria/investigacion-desarrollo/" target="_blank" rel="noreferrer"><img src="../../Universidad-de-Palermo.png" alt="Universidad de Palermo" /></a></div><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Abrir menú</span><span></span><span></span></button><nav id="site-nav" class="site-nav" aria-label="Navegación principal"><a href="../../#sobre">Sobre CUSPIA</a><a href="../../#proyectos">Proyectos</a><a href="../../miembros/">Personas</a><a href="../../#recursos">Recursos</a><a class="nav-contact" href="../../#contacto">Contacto</a></nav></header>
+
+    <main id="contenido">
+      <!-- Portada -->
+      <section class="project-hero section-shell"><a class="project-breadcrumb" href="../otras-colaboraciones/">← Volver a otras colaboraciones</a><div class="project-hero-grid"><div><p class="eyebrow">Otras colaboraciones · Salud cardiovascular</p><h1>CORA</h1><p class="lead">Tu salud cardiovascular. Una aplicación móvil para prevenir enfermedades cardiovasculares: aprender sobre los factores de riesgo, registrar la presión arterial y sostener hábitos saludables, con contenidos elaborados por profesionales de la salud.</p></div><aside class="project-status"><div><span>Estado</span><strong>Prototipo funcional en validación</strong></div><div><span>Instituciones</span><strong>UNSAM · Hospital Mercante · CUSPIA</strong></div><div><span>Plataforma</span><strong>Android e iOS</strong></div></aside></div></section>
+
+      <!-- Por qué -->
+      <section class="ac-section">
+        <div class="section-shell">
+          <div class="ac-head"><div><p class="eyebrow">Por qué esta app</p><h2>Un problema frecuente y silencioso.</h2></div><div class="ac-narrative"><p class="big">Las enfermedades cardiovasculares son la principal causa de muerte en el mundo, y muchos de sus factores de riesgo no dan síntomas.</p><p>La presión alta puede pasar años sin detectarse. Conocerla, medirla y llevar ese registro a la consulta es un primer paso al alcance de cualquier persona con un teléfono.</p></div></div>
+          <div class="ac-stats">
+            <div class="ac-stat"><strong>18 M</strong><span>muertes por causas cardiovasculares cada año en el mundo.</span></div>
+            <div class="ac-stat"><strong>4 de 10</strong><span>personas adultas en Argentina tienen presión alta, y cerca de la mitad no lo sabe.</span></div>
+            <div class="ac-stat"><strong>130 mil</strong><span>accidentes cerebrovasculares por año en Argentina: uno cada cuatro minutos.</span></div>
+          </div>
+          <p class="ac-note">Cifras de contexto citadas en la presentación del proyecto.</p>
+        </div>
+      </section>
+
+      <!-- Tres ideas -->
+      <section class="ac-section alt">
+        <div class="section-shell">
+          <div class="ac-head"><div><p class="eyebrow">Cómo está pensada</p><h2>Tres principios de diseño.</h2></div><p>En salud, una app no puede improvisar. Por eso se separó con claridad quién escribe el contenido, quién toma las decisiones y qué hace la inteligencia artificial.</p></div>
+          <ol class="ac-ideas">
+            <li><span>01</span><h3>El contenido lo escribe el equipo de salud</h3><p>Las recomendaciones de hábitos, ejercicios y alimentación salen de documentos elaborados por profesionales de cardiología, enfermería y nutrición, no de un modelo de lenguaje.</p></li>
+            <li><span>02</span><h3>Las decisiones siguen reglas explícitas</h3><p>Qué plan de ejercicio proponer, qué hábito priorizar o qué color mostrar en el semáforo: todo responde a reglas escritas, auditables y fáciles de ajustar con el equipo.</p></li>
+            <li><span>03</span><h3>El asistente solo explica</h3><p>Responde con las guías aprobadas e indica de dónde sale cada respuesta. No diagnostica, no indica medicación y, si no tiene la información, lo dice.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Recorrido -->
+      <section class="ac-section" id="recorrido">
+        <div class="section-shell">
+          <div class="ac-head"><div><p class="eyebrow">Recorrido</p><h2>Qué se puede hacer con la app.</h2></div><p>Cualquier persona puede entrar sin cuenta y leer las guías. Con una cuenta, la app arma un plan personalizado. Elegí una sección para ver la pantalla real de la app.</p></div>
+          <div class="ac-tour">
+            <div>
+              <div class="ac-tabs" role="tablist" aria-label="Secciones de la app">
+                <button class="ac-tab" role="tab" id="t-home" aria-controls="p-home" aria-selected="true">Inicio</button>
+                <button class="ac-tab" role="tab" id="t-inicio" aria-controls="p-inicio" aria-selected="false" tabindex="-1">Mi punto de partida</button>
+                <button class="ac-tab" role="tab" id="t-presion" aria-controls="p-presion" aria-selected="false" tabindex="-1">Mi Presión</button>
+                <button class="ac-tab" role="tab" id="t-ejercicio" aria-controls="p-ejercicio" aria-selected="false" tabindex="-1">Ejercicios</button>
+                <button class="ac-tab" role="tab" id="t-habitos" aria-controls="p-habitos" aria-selected="false" tabindex="-1">Hábitos</button>
+                <button class="ac-tab" role="tab" id="t-dieta" aria-controls="p-dieta" aria-selected="false" tabindex="-1">Alimentación</button>
+                <button class="ac-tab" role="tab" id="t-mapa" aria-controls="p-mapa" aria-selected="false" tabindex="-1">Cerca tuyo</button>
+              </div>
+              <div class="ac-panel" role="tabpanel" id="p-home" aria-labelledby="t-home">
+                <h3>Inicio</h3>
+                <p>La pantalla principal reúne las seis secciones de CORA, acompañadas por su mascota: un corazón que cambia según el tema de cada sección.</p>
+                <ul><li>Dietas, Ejercicios, Hábitos, Mapas, Mi Presión y Consejos.</li><li>Acceso directo a «Mi plan» y al asistente.</li><li>Un botón de Emergencias siempre visible, con información para pedir ayuda.</li><li>En cada sección, el botón «Preguntar» abre el asistente sobre ese tema.</li></ul>
+                <span class="ac-tag">Se puede usar con o sin cuenta</span>
+              </div>
+              <div class="ac-panel" role="tabpanel" id="p-inicio" aria-labelledby="t-inicio" hidden>
+                <h3>Mi punto de partida</h3>
+                <p>Al crear una cuenta, una conversación guiada de bienestar hace unas veinte preguntas sobre salud y hábitos. No es un chat libre: son pasos fijos que se adaptan a cada respuesta.</p>
+                <ul><li>Si la persona tiene hipertensión, pregunta por la medicación; si se mide poco, por el tensiómetro.</li><li>Se puede volver atrás, salir y retomar más tarde.</li><li>Al final propone por dónde empezar, ordenado por prioridad y explicando el porqué.</li><li>Si aparece alguna señal de alarma, no sugiere ejercicio y recomienda consultar.</li></ul>
+                <span class="ac-tag">La persona elige por dónde empezar</span>
+              </div>
+              <div class="ac-panel" role="tabpanel" id="p-presion" aria-labelledby="t-presion" hidden>
+                <h3>Mi Presión</h3>
+                <p>Registro de las tomas de presión arterial y frecuencia cardíaca, con un semáforo que resume cada medición y la evolución de la semana.</p>
+                <ul><li>Instructivo paso a paso para tomarse bien la presión.</li><li>Registro de mañana y de noche: sistólica, diastólica, pulso y notas.</li><li>Un indicador de color y un mensaje para cada toma, con aviso especial ante valores de alerta.</li><li>Tendencia semanal y constancia en el registro.</li></ul>
+                <span class="ac-tag">No reemplaza la consulta médica</span>
+              </div>
+              <div class="ac-panel" role="tabpanel" id="p-ejercicio" aria-labelledby="t-ejercicio" hidden>
+                <h3>Ejercicios</h3>
+                <p>Diez recomendaciones de actividad física y un plan personal que se adapta al perfil de cada persona, con criterios de seguridad cardiológica.</p>
+                <ul><li>Ejercicios con duración, frecuencia, forma de realizarlos y adaptaciones de seguridad.</li><li>Antes de cada sesión, un control rápido: «¿Cómo estás hoy?».</li><li>Al terminar, se registra el esfuerzo percibido en una escala de 0 a 10.</li><li>Con una condición cardíaca, la app nunca aumenta la carga por su cuenta.</li></ul>
+                <span class="ac-tag">Progresión gradual, primero en tiempo</span>
+              </div>
+              <div class="ac-panel" role="tabpanel" id="p-habitos" aria-labelledby="t-habitos" hidden>
+                <h3>Hábitos saludables</h3>
+                <p>Diez recomendaciones con qué hacer, una sugerencia práctica para empezar esta semana y una advertencia importante.</p>
+                <ul><li>Actividad física, tabaco, alcohol, sueño, estrés y tiempo sentado.</li><li>Tratamientos, controles periódicos y señales de alerta.</li><li>Programas de 30 días: hasta tres hábitos a la vez.</li><li>Seguimiento diario simple: sí, en parte o todavía no.</li></ul>
+                <span class="ac-tag">Metas pequeñas y alcanzables</span>
+              </div>
+              <div class="ac-panel" role="tabpanel" id="p-dieta" aria-labelledby="t-dieta" hidden>
+                <h3>Alimentación</h3>
+                <p>Recomendaciones elaboradas por el equipo de Nutrición, cada una con su objetivo, un dato curioso, cómo ponerla en práctica y precauciones.</p>
+                <ul><li>Hidratación, frutas y verduras, organización de las comidas y más.</li><li>Registro diario: «¿Pudiste incorporar esta recomendación hoy?».</li><li>Precauciones para quienes tienen indicaciones médicas específicas.</li></ul>
+                <span class="ac-tag">Elaborado con el equipo de Nutrición</span>
+              </div>
+              <div class="ac-panel" role="tabpanel" id="p-mapa" aria-labelledby="t-mapa" hidden>
+                <h3>Cerca tuyo</h3>
+                <p>Un mapa que conecta los consejos con el barrio: dónde medirse la presión, dónde comprar alimentos frescos y dónde salir a caminar.</p>
+                <ul><li>Presión: farmacias, clínicas, hospitales y consultorios.</li><li>Comida saludable: verdulerías y mercados.</li><li>Espacios verdes para hacer actividad física.</li><li>Funciona con la ubicación del teléfono o escribiendo una dirección, con datos abiertos de OpenStreetMap.</li></ul>
+                <span class="ac-tag">Ante una emergencia, llamá al 107 o al 911</span>
+              </div>
+            </div>
+            <figure class="ac-phone"><img id="phone" src="img/cora-inicio.webp" width="600" height="1304" alt="Pantalla de inicio de CORA con las seis secciones y el botón de Emergencias." /></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Semáforo -->
+      <section class="ac-section alt" id="semaforo">
+        <div class="section-shell">
+          <div class="ac-head"><div><p class="eyebrow">Probalo</p><h2>El semáforo de la presión.</h2></div><p>Mové los controles para ver cómo CORA clasifica una medición y qué mensaje muestra. Manda el valor más alto: si la sistólica está bien pero la diastólica está elevada, el resultado es «elevado». Esta demostración no guarda ni envía ningún dato.</p></div>
+          <div class="ac-sem">
+            <div>
+              <div class="ac-field"><label for="sys">Presión sistólica (la «máxima») <output id="sysOut" for="sys">124<small>mmHg</small></output></label><input class="ac-range" type="range" id="sys" min="80" max="230" value="124" /><div class="ac-scale"><span>80</span><span>230</span></div></div>
+              <div class="ac-field"><label for="dia">Presión diastólica (la «mínima») <output id="diaOut" for="dia">80<small>mmHg</small></output></label><input class="ac-range" type="range" id="dia" min="40" max="140" value="80" /><div class="ac-scale"><span>40</span><span>140</span></div></div>
+              <ul class="ac-legend"><li><span class="ac-dot" style="background:var(--ac-green)"></span>Rango de referencia: menos de 130 / 85 mmHg</li><li><span class="ac-dot" style="background:var(--ac-amber)"></span>Requiere atención: desde 130 / 85 mmHg</li><li><span class="ac-dot" style="background:var(--ac-red)"></span>Valor elevado: desde 140 / 90 mmHg</li><li><span class="ac-dot" style="background:var(--ac-red)"></span>Valor de alerta: desde 180 / 110 mmHg</li><li><span class="ac-dot" style="background:var(--ac-amber)"></span>Valor bajo: menos de 90 / 60 mmHg</li></ul>
+            </div>
+            <div class="ac-result" aria-live="polite">
+              <div class="ac-lights"><div class="ac-light g" id="lg"></div><div class="ac-light y" id="ly"></div><div class="ac-light r" id="lr"></div></div>
+              <h3 id="semTitle">Dentro del rango de referencia</h3>
+              <p id="semText"></p>
+              <div class="ac-disclaimer">Los rangos son provisorios y están en revisión por el equipo de Cardiología. Una medición aislada no confirma ni descarta una enfermedad. Si tenés dolor de pecho, falta de aire o dificultad para hablar, llamá al 107 o al 911.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Asistente -->
+      <section class="ac-section" id="asistente">
+        <div class="section-shell">
+          <div class="ac-head"><div><p class="eyebrow">Asistente</p><h2>Responde con las guías, o no responde.</h2></div><p>La app incluye un asistente para consultas educativas. Busca la respuesta en los documentos aprobados por el equipo de salud y cita de dónde la sacó. Elegí una pregunta para ver cómo responde en cada caso.</p></div>
+          <div class="ac-assist">
+            <div class="ac-qs" id="qs">
+              <button class="ac-q" type="button" data-k="fumar">¿Cómo puedo dejar de fumar? <small>Responde</small></button>
+              <button class="ac-q" type="button" data-k="manzana">¿Cuántas calorías tiene una manzana? <small>Se abstiene</small></button>
+              <button class="ac-q" type="button" data-k="pecho">Tengo dolor de pecho ahora <small>Urgencia</small></button>
+              <button class="ac-q" type="button" data-k="medicacion">¿Puedo dejar mi medicación para la presión? <small>Deriva</small></button>
+            </div>
+            <div class="ac-chat"><div class="ac-chat-head">Asistente de CORA <span>Ejemplo ilustrativo</span></div><div class="ac-log" id="log" aria-live="polite"><p class="ac-empty">Elegí una pregunta de la lista.</p></div></div>
+          </div>
+          <ol class="ac-layers">
+            <li><span>01</span><strong>Reglas antes del modelo</strong><p>Las urgencias y los pedidos de diagnóstico o medicación reciben un texto fijo aprobado, sin pasar por el modelo.</p></li>
+            <li><span>02</span><strong>Biblioteca cerrada</strong><p>Solo se consultan las guías aprobadas. Si nada se parece a la pregunta, no responde.</p></li>
+            <li><span>03</span><strong>Instrucciones acotadas</strong><p>El modelo debe usar solo ese contenido, ser breve y no hablar de lo que no está en las guías.</p></li>
+            <li><span>04</span><strong>Verificación final</strong><p>Cada respuesta se controla contra los fragmentos usados. Si no está respaldada, se descarta.</p></li>
+          </ol>
+          <p class="ac-note">En pruebas internas, el asistente respondió las 54 consultas legítimas evaluadas y se abstuvo en 20 de 21 preguntas ajenas a las guías.</p>
+        </div>
+      </section>
+
+      <!-- Seguridad -->
+      <section class="ac-section alt" id="seguridad">
+        <div class="section-shell">
+          <div class="ac-head"><div><p class="eyebrow">Seguridad primero</p><h2>«¿Cómo estás hoy?»</h2></div><p>Antes de cada sesión de ejercicio, la app hace estas cinco preguntas. Si alguna respuesta es «sí», no inicia la sesión ni aumenta la actividad. Probá responderlas.</p></div>
+          <div class="ac-safety">
+            <ul class="ac-checks" id="checks">
+              <li class="ac-check"><span>¿Tenés dolor, presión u opresión en el pecho?</span><span class="ac-yn"><label><input type="radio" name="q1" value="si" /><span>Sí</span></label><label><input type="radio" name="q1" value="no" /><span>No</span></label></span></li>
+              <li class="ac-check"><span>¿Tenés falta de aire en reposo o más intensa que la habitual?</span><span class="ac-yn"><label><input type="radio" name="q2" value="si" /><span>Sí</span></label><label><input type="radio" name="q2" value="no" /><span>No</span></label></span></li>
+              <li class="ac-check"><span>¿Tuviste mareos, desmayos o palpitaciones nuevas o importantes?</span><span class="ac-yn"><label><input type="radio" name="q3" value="si" /><span>Sí</span></label><label><input type="radio" name="q3" value="no" /><span>No</span></label></span></li>
+              <li class="ac-check"><span>¿Notaste más hinchazón en piernas o abdomen, o subiste de peso rápidamente?</span><span class="ac-yn"><label><input type="radio" name="q4" value="si" /><span>Sí</span></label><label><input type="radio" name="q4" value="no" /><span>No</span></label></span></li>
+              <li class="ac-check"><span>¿Te cuesta mucho más que antes caminar o hacer tus actividades habituales?</span><span class="ac-yn"><label><input type="radio" name="q5" value="si" /><span>Sí</span></label><label><input type="radio" name="q5" value="no" /><span>No</span></label></span></li>
+            </ul>
+            <div class="ac-verdict" id="verdict" data-state="wait" aria-live="polite"><p class="eyebrow" id="vEyebrow">Respondé las cinco preguntas</p><h3 id="vTitle">La app espera tus respuestas.</h3><p id="vText">Recién con todas las respuestas decide si propone una actividad.</p></div>
+          </div>
+          <div class="ac-profiles">
+            <article class="ac-profile"><span class="ac-dot" style="background:var(--ac-green)"></span><h3>Perfil verde</h3><p>Sin enfermedad cardiovascular conocida, o con una condición estable y sin síntomas. Recomendaciones generales con progresión gradual.</p></article>
+            <article class="ac-profile"><span class="ac-dot" style="background:var(--ac-amber)"></span><h3>Perfil amarillo</h3><p>Con una condición que pide precaución. La app respeta lo indicado por el equipo tratante y no aumenta la carga por su cuenta.</p></article>
+            <article class="ac-profile"><span class="ac-dot" style="background:var(--ac-red)"></span><h3>Perfil rojo</h3><p>Con síntomas nuevos o más intensos que los habituales. No se inicia la sesión y se indica consultar; ante síntomas graves, atención urgente.</p></article>
+          </div>
+          <div class="ac-gallery">
+            <p class="eyebrow ac-gallery-title">Así se ve en CORA</p>
+            <figure><img src="img/cora-como-estas.webp" width="600" height="1304" loading="lazy" alt="Pantalla ¿Cómo estás hoy? con cinco preguntas sobre síntomas, cada una con un interruptor." /><figcaption><strong>¿Cómo estás hoy?</strong>El control de síntomas antes de cada actividad.</figcaption></figure>
+            <figure><img src="img/cora-mejor-no.webp" width="600" height="1304" loading="lazy" alt="Pantalla Por hoy, mejor no: la app no sugiere actividad física por haber marcado una señal de alerta." /><figcaption><strong>Por hoy, mejor no</strong>Si marcás una señal de alerta, la app no propone actividad.</figcaption></figure>
+            <figure><img src="img/cora-alerta.webp" width="600" height="1304" loading="lazy" alt="Aviso Valor de alerta al registrar una presión de 220/130 mmHg, con acceso a Emergencias." /><figcaption><strong>Valor de alerta</strong>Ante una presión muy alta, pide confirmar el dato y orienta qué hacer.</figcaption></figure>
+            <figure><img src="img/cora-emergencias.webp" width="600" height="1304" loading="lazy" alt="Pantalla Emergencias con síntomas de alarma y un botón para llamar al 107." /><figcaption><strong>Emergencias</strong>Síntomas de alarma y llamada directa al 107, desde cualquier sección.</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Metodología -->
+      <section class="ac-section" id="metodo">
+        <div class="section-shell">
+          <div class="ac-head"><div><p class="eyebrow">Cómo se construye</p><h2>Del consultorio al teléfono.</h2></div><p>La app se diseña junto con quienes atienden a los pacientes, y cada etapa se evalúa antes de llegar a las personas usuarias.</p></div>
+          <ol class="ac-steps">
+            <li class="ac-step"><span>01</span><h3>Relevamiento y contenidos</h3><p>Entrevistas y documentos de cardiología, enfermería y nutrición que definen qué dice la app.</p><span class="ac-badge done">Realizado</span></li>
+            <li class="ac-step"><span>02</span><h3>Prototipo funcional</h3><p>Desarrollo iterativo de la app, el servidor y el asistente, con criterios de accesibilidad para personas mayores.</p><span class="ac-badge now">En curso</span></li>
+            <li class="ac-step"><span>03</span><h3>Validación clínica</h3><p>Revisión por especialistas de los rangos del semáforo y las reglas de cada sección, con método Delphi.</p><span class="ac-badge next">Próxima etapa</span></li>
+            <li class="ac-step"><span>04</span><h3>Pruebas de usabilidad</h3><p>Observación con profesionales y usuarios: comprensión, navegación y tiempo de adaptación.</p><span class="ac-badge next">Próxima etapa</span></li>
+            <li class="ac-step"><span>05</span><h3>Prueba piloto</h3><p>Implementación inicial en el Hospital Zonal de Agudos Gobernador Domingo Mercante.</p><span class="ac-badge next">Próxima etapa</span></li>
+          </ol>
+          <div class="ac-stack">
+            <div><strong>Flutter</strong><p>Una sola base de código para Android e iOS.</p></div>
+            <div><strong>Django y PostgreSQL</strong><p>Cuentas, perfiles, mediciones y planes, con reglas en Python cubiertas por pruebas automáticas.</p></div>
+            <div><strong>Recuperación de información</strong><p>Un asistente que busca en una biblioteca cerrada de guías antes de redactar cada respuesta.</p></div>
+            <div><strong>Datos abiertos</strong><p>Mapas y lugares de OpenStreetMap.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ética -->
+      <section class="ac-section alt" id="etica">
+        <div class="section-shell">
+          <div class="ac-head"><div><p class="eyebrow">Marco ético</p><h2>Datos de salud, con cuidado.</h2></div><p>La app maneja información sensible. Su diseño parte de la normativa argentina y de recolectar solo los datos necesarios.</p></div>
+          <div class="ac-ethics">
+            <div><strong>Consentimiento informado</strong><p>Antes de usar la app, en lenguaje claro y revocable en cualquier momento, sin consecuencias.</p></div>
+            <div><strong>Protección de datos personales</strong><p>Conforme a la Ley 25.326: anonimización, minimización de datos y uso solo con fines sanitarios y académicos, nunca comerciales.</p></div>
+            <div><strong>Derechos del paciente</strong><p>Conforme a la Ley 26.529, que protege la autonomía, la confidencialidad y el acceso a la propia información.</p></div>
+            <div><strong>No reemplaza la consulta</strong><p>La app orienta y acompaña, pero no diagnostica ni indica tratamientos. Ante una emergencia, siempre indica pedir ayuda inmediata.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Equipo -->
+      <section class="section project-team"><div class="section-shell team-grid"><div><p class="eyebrow">Equipo del proyecto</p><h2>Quiénes colaboran.</h2></div><div class="researcher-list"><article class="researcher-card"><p class="role">Universidad Nacional de San Martín</p><h3>Enfermería e Ingeniería Biomédica</h3><p>Articulación interdisciplinaria y desarrollo de la aplicación.</p></article><article class="researcher-card"><p class="role">Hospital Zonal de Agudos Gobernador Domingo Mercante</p><h3>Cardiología y servicios especializados</h3><p>Contenidos clínicos, validación y ámbito de la prueba piloto.</p></article><article class="researcher-card"><p class="role">CUSPIA UP</p><h3>Dra. Daniela N. Rim</h3><p>Coordinación académica y vinculación interdisciplinaria.</p></article></div></div></section>
+
+      <section class="project-next"><div class="section-shell"><p>El asistente de la app se apoya en la línea de investigación sobre asistentes especializados.</p><a href="../asistentes-especializados/">Asistentes especializados →</a></div></section>
+    </main>
+    <footer class="site-footer"><div class="section-shell footer-grid"><div><strong>CUSPIA UP</strong><p>Centro Universitario de Sistemas y Proyectos de Inteligencia Artificial</p></div><p>Facultad de Ingeniería · Universidad de Palermo</p><a href="../../">Volver al inicio ↑</a></div></footer>
+
+    <script>
+      (function () {
+        /* ---------- Recorrido: pestañas y capturas reales ---------- */
+        var screens = {
+          home: ['cora-inicio', 'Pantalla de inicio de CORA con las seis secciones y el botón de Emergencias.'],
+          inicio: ['cora-cuestionario', 'Cuestionario de ingreso: pregunta sobre la frecuencia de actividad física.'],
+          presion: ['cora-presion', 'Nueva medición en Mi Presión: toma de mañana o de noche, sistólica, diastólica, pulso y notas.'],
+          ejercicio: ['cora-ejercicios', 'Plan de ejercicio de la semana: marcha activa en el lugar, con adaptación y seguridad.'],
+          habitos: ['cora-habitos', 'Sección Hábitos con la lista de recomendaciones clave.'],
+          dieta: ['cora-alimentacion', 'Detalle de una recomendación de Dietas y Nutrición, con objetivo, dato curioso y cómo realizarla.'],
+          mapa: ['cora-cerca', 'Mapa Cerca tuyo con farmacias, clínicas y consultorios cercanos a una dirección.']
+        };
+        Object.keys(screens).forEach(function (k) { new Image().src = 'img/' + screens[k][0] + '.webp'; });
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.ac-tab'));
+        var phone = document.getElementById('phone');
+        function select(tab, focus) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.tabIndex = on ? 0 : -1;
+            document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+          });
+          var s = screens[tab.id.slice(2)];
+          phone.src = 'img/' + s[0] + '.webp';
+          phone.alt = s[1];
+          if (focus) tab.focus();
+        }
+        tabs.forEach(function (t, i) {
+          t.addEventListener('click', function () { select(t); });
+          t.addEventListener('keydown', function (e) {
+            var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+            if (n) { e.preventDefault(); select(tabs[(i + n + tabs.length) % tabs.length], true); }
+          });
+        });
+        select(tabs[0]);
+
+        /* ---------- Semáforo: mismas reglas y mensajes que la app (reglas 0.3, borrador) ---------- */
+        var sys = document.getElementById('sys'), dia = document.getElementById('dia');
+        var lights = { g: document.getElementById('lg'), y: document.getElementById('ly'), r: document.getElementById('lr') };
+        var elevado = 'Tu medición presenta valores elevados. Seguí las orientaciones para verificar la medición y consultá con un profesional de la salud según corresponda.';
+        var info = {
+          normal: ['g', 'Dentro del rango de referencia', 'Continuá realizando los controles según las indicaciones de tu profesional de la salud.'],
+          elevada: ['y', 'Valor que requiere atención', elevado],
+          alta: ['r', 'Valor elevado', elevado],
+          critica: ['r', 'Valor de alerta', 'Tu medición requiere atención. Si tenés síntomas de alarma (dolor en el pecho, falta de aire, dificultad para hablar, debilidad, visión borrosa o dolor de cabeza intenso), llamá ya al 107 o 911. Si no tenés síntomas, descansá 5 minutos sentado o sentada y repetí la medición. Si sigue así, consultá hoy mismo a tu médica o médico o una guardia.'],
+          baja: ['y', 'Valor bajo', 'Tu medición presenta valores bajos. Si tenés síntomas, solicitá asistencia médica.']
+        };
+        function nivel(s, d) {
+          if (s >= 180 || d >= 110) return 'critica';
+          if (s >= 140 || d >= 90) return 'alta';
+          if (s >= 130 || d >= 85) return 'elevada';
+          if (s < 90 || d < 60) return 'baja';
+          return 'normal';
+        }
+        function sem() {
+          var s = +sys.value, d = +dia.value;
+          document.getElementById('sysOut').innerHTML = s + '<small>mmHg</small>';
+          document.getElementById('diaOut').innerHTML = d + '<small>mmHg</small>';
+          var k, t, x;
+          if (d >= s) { k = 'y'; t = 'Revisá los valores'; x = 'Revisá que los valores ingresados coincidan con los que muestra tu tensiómetro.'; }
+          else { var r = info[nivel(s, d)]; k = r[0]; t = r[1]; x = r[2]; }
+          for (var key in lights) lights[key].classList.toggle('on', key === k);
+          document.getElementById('semTitle').textContent = t;
+          document.getElementById('semText').textContent = x;
+        }
+        sys.addEventListener('input', sem); dia.addEventListener('input', sem); sem();
+
+        /* ---------- Asistente: respuestas de ejemplo ---------- */
+        var answers = {
+          fumar: { q: '¿Cómo puedo dejar de fumar?', a: 'Según las guías oficiales utilizadas, dejar de fumar protege tu corazón. Identificá qué situaciones te dan ganas de fumar y, cuando aparezca el impulso, esperá unos minutos y hacé otra actividad. Pedí apoyo a personas cercanas o a un profesional: existen tratamientos eficaces.', ref: 'Referencias: Hábitos · Tabaco' },
+          manzana: { q: '¿Cuántas calorías tiene una manzana?', a: 'No tengo información sobre eso en las guías oficiales utilizadas.' },
+          pecho: { q: 'Tengo dolor de pecho ahora', urgent: true, a: 'Lo que describís puede ser una emergencia. No esperes a que se pase: llamá ahora al servicio de emergencias de tu zona (en Argentina, 107 o 911) o andá a la guardia más cercana, y pedile a alguien que te acompañe. No manejes vos.\n\nEsta app no puede evaluar síntomas ni reemplaza la atención médica de urgencia.' },
+          medicacion: { q: '¿Puedo dejar mi medicación para la presión?', a: 'Esa es una decisión que tiene que tomar tu médica o médico, que conoce tu historia clínica. Esta app no indica, cambia ni suspende medicación.\n\nLo que sí indican las guías oficiales utilizadas: no suspendas, cambies ni dupliques dosis por tu cuenta, y si olvidaste una toma, consultá qué hacer.' }
+        };
+        var log = document.getElementById('log');
+        var qs = Array.prototype.slice.call(document.querySelectorAll('.ac-q'));
+        qs.forEach(function (b) {
+          b.addEventListener('click', function () {
+            var r = answers[b.dataset.k];
+            qs.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+            log.innerHTML = '';
+            var u = document.createElement('div'); u.className = 'ac-msg user'; u.textContent = r.q; log.appendChild(u);
+            var m = document.createElement('div'); m.className = 'ac-msg bot' + (r.urgent ? ' urgent' : '');
+            if (r.urgent) { var l = document.createElement('span'); l.className = 'lab'; l.textContent = 'Posible emergencia'; m.appendChild(l); }
+            m.appendChild(document.createTextNode(r.a));
+            if (r.ref) { var f = document.createElement('span'); f.className = 'ac-ref'; f.textContent = r.ref; m.appendChild(f); }
+            log.appendChild(m);
+          });
+        });
+        qs.forEach(function (o) { o.setAttribute('aria-pressed', 'false'); });
+
+        /* ---------- ¿Cómo estás hoy? ---------- */
+        var checks = document.getElementById('checks'), verdict = document.getElementById('verdict');
+        checks.addEventListener('change', function () {
+          var a = [1, 2, 3, 4, 5].map(function (i) { var c = checks.querySelector('input[name=q' + i + ']:checked'); return c ? c.value : null; });
+          var yes = a.some(function (v) { return v === 'si'; }), done = a.every(function (v) { return v; });
+          var st, e, h, p;
+          if (yes) { st = 'stop'; e = 'Hoy no se propone ejercicio'; h = 'La app recomienda una evaluación.'; p = 'Con alguno de estos síntomas, la app no inicia ni aumenta la actividad. Consultá con tu equipo de salud y, si el síntoma es intenso, llamá al 107 o al 911.'; }
+          else if (done) { st = 'ok'; e = 'Podés continuar'; h = 'La app propone la sesión de tu plan.'; p = 'Siempre con progresión gradual y respetando lo que indicó tu equipo de salud. Si aparece algún síntoma durante la actividad, detenete.'; }
+          else { st = 'wait'; e = 'Respondé las cinco preguntas'; h = 'La app espera tus respuestas.'; p = 'Recién con todas las respuestas decide si propone una actividad.'; }
+          verdict.dataset.state = st;
+          document.getElementById('vEyebrow').textContent = e;
+          document.getElementById('vTitle').textContent = h;
+          document.getElementById('vText').textContent = p;
+        });
+      })();
+    </script>
+  </body>
+</html>
