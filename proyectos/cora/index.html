@@ -6,29 +6,46 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /><link rel="stylesheet" href="../../styles.css?v=14" /><script src="../../script.js" defer></script>
     <style>
       /* Estilos propios de esta página (prefijo ac-). Usan las variables de styles.css. */
-      :root { --ac-green: #3f7d5a; --ac-amber: #c98a1f; --ac-red: #b4473a; --ac-muted: #62707d; }
-      .ac-section { padding-block: 104px; border-bottom: 1px solid var(--line); }
-      .ac-section.alt { background: var(--paper-light); }
+      :root { --ac-green: #3f7d5a; --ac-amber: #c98a1f; --ac-red: #b4473a; --ac-muted: #62707d; --ac-coral: #ef6570; --ac-wine: #711625; --ac-blush: #fbe5e2; --ac-aqua: #dff3f1; --ac-lilac: #e7e6f6; }
+      .ac-section { padding-block: 104px; }
+      .ac-section.alt { background: linear-gradient(135deg, rgba(251,229,226,.48), rgba(251,249,244,.92) 55%, rgba(223,243,241,.42)); }
+      .ac-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 690px; padding-block: 86px 72px; background: #fff8f3; }
+      .ac-hero::before { content: ""; position: absolute; z-index: -2; inset: 0; background: url("../../assets/cora/banner/cora_bienvenida.png") center / cover no-repeat; }
+      .ac-hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(255,248,243,.98) 0%, rgba(255,248,243,.94) 42%, rgba(255,248,243,.28) 72%, rgba(255,248,243,.04) 100%); }
+      .ac-hero .project-breadcrumb { margin-bottom: 62px; }
+      .ac-hero .project-hero-grid { grid-template-columns: 1fr; gap: 54px; }
+      .ac-hero-copy { max-width: 720px; }
+      .ac-hero h1 { color: var(--ac-wine); font-size: clamp(4.8rem, 9vw, 8.5rem); line-height: .84; }
+      .ac-hero .lead { max-width: 690px; color: #4d3f42; }
+      .ac-hero .project-status { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 890px; padding: 10px; background: rgba(255,255,255,.66); border: 1px solid rgba(113,22,37,.1); border-radius: 22px; box-shadow: 0 22px 60px rgba(113,22,37,.09); backdrop-filter: blur(12px); }
+      .ac-hero .project-status div { min-height: 94px; padding: 17px 19px; border-radius: 14px; background: rgba(255,255,255,.77); }
+      .ac-hero .project-status span { color: #8d6268; }
+      .ac-hero .project-status strong { color: var(--ac-wine); }
       .ac-head { display: grid; grid-template-columns: .72fr 1.28fr; gap: 90px; align-items: end; margin-bottom: 56px; }
       .ac-head > * { min-width: 0; }
       .ac-head h2 { font-size: clamp(2.4rem, 4vw, 3.8rem); }
+      .ac-head .eyebrow { color: var(--ac-coral); }
       .ac-head > p { margin: 0; color: var(--ac-muted); max-width: 640px; }
       .ac-narrative p { margin-top: 0; color: #47515c; }
       .ac-narrative p.big { color: var(--ink); font: 500 clamp(1.25rem, 2vw, 1.6rem)/1.4 var(--serif); }
       .ac-focus:focus-visible, .ac-tab:focus-visible, .ac-q:focus-visible, .ac-range:focus-visible, .ac-yn input:focus-visible + span { outline: 2px solid var(--saffron); outline-offset: 2px; }
 
       /* Cifras */
-      .ac-stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
-      .ac-stat { padding: 30px 28px 26px 0; }
-      .ac-stat + .ac-stat { padding-left: 28px; border-left: 1px solid var(--line); }
-      .ac-stat strong { display: block; color: var(--ink); font: 600 clamp(2.6rem, 4.5vw, 3.8rem)/1 var(--serif); }
-      .ac-stat span { display: block; margin-top: 10px; color: var(--ac-muted); font-size: .9rem; line-height: 1.45; }
+      .ac-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .ac-stat { position: relative; min-height: 260px; overflow: hidden; padding: 32px 30px; border-radius: 28px; background: #fff; box-shadow: 0 18px 45px rgba(31,41,52,.08); }
+      .ac-stat:nth-child(1) { background: linear-gradient(145deg, #fff, #fff4ed); }
+      .ac-stat:nth-child(2) { background: linear-gradient(145deg, #fff, var(--ac-blush)); }
+      .ac-stat:nth-child(3) { background: linear-gradient(145deg, #fff, var(--ac-aqua)); }
+      .ac-stat strong { position: relative; z-index: 1; display: block; max-width: 72%; color: var(--ac-wine); font: 600 clamp(2.6rem, 4.5vw, 3.8rem)/1 var(--serif); }
+      .ac-stat span { position: relative; z-index: 1; display: block; max-width: 74%; margin-top: 16px; color: #5d5558; font-size: .9rem; line-height: 1.5; }
+      .ac-stat-art { position: absolute; right: -21px; bottom: -18px; width: 132px; height: 132px; object-fit: contain; filter: drop-shadow(0 12px 18px rgba(113,22,37,.12)); }
+      .ac-stat:nth-child(3) .ac-stat-art { right: -15px; bottom: -14px; width: 140px; height: 140px; }
       .ac-note { margin: 18px 0 0; color: #7a8692; font-size: .76rem; }
 
       /* Tres ideas */
       .ac-ideas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-      .ac-ideas li { padding: 30px 26px 26px; border: 1px solid rgba(25,44,70,.12); background: #fff; box-shadow: 0 12px 30px rgba(16,31,51,.06); }
-      .ac-ideas span { color: var(--saffron); font-weight: 700; font-size: .9rem; }
+      .ac-ideas li { padding: 30px 26px 26px; border: 0; border-radius: 24px; background: rgba(255,255,255,.9); box-shadow: 0 16px 38px rgba(71,39,46,.07); }
+      .ac-ideas span { color: var(--ac-coral); font-weight: 700; font-size: .9rem; }
       .ac-ideas h3 { font: 600 1.45rem/1.15 var(--serif); margin: 30px 0 10px; }
       .ac-ideas p { margin: 0; color: var(--ac-muted); font-size: .9rem; line-height: 1.5; }
 
@@ -36,9 +53,9 @@
       .ac-tour { display: grid; grid-template-columns: 1.1fr .9fr; gap: 70px; align-items: start; }
       .ac-tour > * { min-width: 0; }
       .ac-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
-      .ac-tab { font: 600 .84rem var(--sans); color: var(--ink); background: transparent; border: 1px solid var(--line); padding: 10px 15px; cursor: pointer; }
+      .ac-tab { font: 600 .84rem var(--sans); color: var(--ink); background: #fff; border: 1px solid transparent; border-radius: 999px; padding: 10px 15px; cursor: pointer; box-shadow: 0 7px 18px rgba(16,31,51,.06); }
       .ac-tab:hover { border-color: var(--ink); }
-      .ac-tab[aria-selected="true"] { background: var(--ink); color: var(--paper-light); border-color: var(--ink); }
+      .ac-tab[aria-selected="true"] { background: var(--ac-wine); color: var(--paper-light); border-color: var(--ac-wine); }
       .ac-panel h3 { font: 600 2rem/1.1 var(--serif); margin-bottom: 14px; }
       .ac-panel p { color: #47515c; margin-top: 0; }
       .ac-panel ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
@@ -58,7 +75,7 @@
       .ac-gallery-title { grid-column: 1 / -1; margin: 0 0 -8px; }
 
       /* Semáforo */
-      .ac-sem { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); background: var(--paper-light); }
+      .ac-sem { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border: 0; border-radius: 28px; background: var(--paper-light); box-shadow: 0 20px 48px rgba(16,31,51,.08); }
       .ac-sem > * { min-width: 0; padding: 38px; }
       .ac-sem > * + * { border-left: 1px solid var(--line); }
       .ac-field { margin-bottom: 30px; }
@@ -86,7 +103,7 @@
       .ac-q:hover { border-color: var(--ink); }
       .ac-q[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 3px 0 0 var(--saffron); }
       .ac-q small { color: #8a95a0; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; align-self: center; }
-      .ac-chat { border: 1px solid var(--line); background: #fff; min-height: 360px; display: flex; flex-direction: column; }
+      .ac-chat { overflow: hidden; border: 0; border-radius: 24px; background: #fff; min-height: 360px; display: flex; flex-direction: column; box-shadow: 0 18px 42px rgba(16,31,51,.08); }
       .ac-chat-head { padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: var(--ink); font-size: .9rem; }
       .ac-chat-head span { color: #8a95a0; font-weight: 500; font-size: .74rem; }
       .ac-log { padding: 20px 18px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
@@ -115,7 +132,7 @@
       .ac-yn span { display: block; padding: 7px 14px; font-size: .8rem; font-weight: 600; color: var(--ink); }
       .ac-yn label + label span { border-left: 1px solid var(--line); }
       .ac-yn input:checked + span { background: var(--ink); color: var(--paper-light); }
-      .ac-verdict { padding: 30px; border: 1px solid var(--line); background: #fff; position: sticky; top: 30px; }
+      .ac-verdict { padding: 30px; border: 0; border-radius: 24px; background: #fff; position: sticky; top: 30px; box-shadow: 0 18px 42px rgba(16,31,51,.08); }
       .ac-verdict .eyebrow { margin-bottom: 12px; }
       .ac-verdict h3 { font: 600 1.8rem/1.12 var(--serif); margin-bottom: 12px; }
       .ac-verdict p { color: #47515c; margin: 0; }
@@ -151,6 +168,10 @@
       .ac-ethics p { margin: 0; color: var(--ac-muted); font-size: .9rem; }
 
       @media (max-width: 960px) {
+        .ac-hero { min-height: 0; }
+        .ac-hero::before { background-position: 62% center; }
+        .ac-hero::after { background: linear-gradient(90deg, rgba(255,248,243,.98), rgba(255,248,243,.82) 66%, rgba(255,248,243,.3)); }
+        .ac-hero .project-status { grid-template-columns: 1fr; max-width: 620px; }
         .ac-head, .ac-tour, .ac-safety, .ac-assist { grid-template-columns: 1fr; gap: 40px; }
         .ac-phone, .ac-verdict { position: static; }
         .ac-steps, .ac-stack, .ac-layers { grid-template-columns: 1fr 1fr; }
@@ -159,9 +180,17 @@
         .ac-gallery { grid-template-columns: 1fr 1fr; }
       }
       @media (max-width: 600px) {
+        .ac-hero { padding-block: 50px 56px; }
+        .ac-hero::before { background-position: 69% center; opacity: .42; }
+        .ac-hero::after { background: linear-gradient(90deg, rgba(255,248,243,.98), rgba(255,248,243,.9) 78%, rgba(255,248,243,.62)); }
+        .ac-hero .project-breadcrumb { margin-bottom: 42px; }
+        .ac-hero h1 { font-size: clamp(4.4rem, 23vw, 6rem); }
+        .ac-hero .project-status div { min-height: 0; }
         .ac-section { padding-block: 70px; }
         .ac-stats, .ac-sem, .ac-ethics, .ac-steps, .ac-stack, .ac-layers { grid-template-columns: 1fr; }
-        .ac-stat, .ac-stat + .ac-stat { padding: 22px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+        .ac-stat, .ac-stat + .ac-stat { min-height: 220px; padding: 28px 24px; border-left: 0; border-bottom: 0; }
+        .ac-stat strong, .ac-stat span { max-width: 68%; }
+        .ac-stat-art { width: 122px; height: 122px; }
         .ac-sem > * { padding: 26px 20px; }
         .ac-sem > * + * { border-left: 0; border-top: 1px solid var(--line); }
         .ac-ethics div, .ac-ethics div:nth-child(even) { padding: 20px 0; border-left: 0; }
@@ -181,7 +210,7 @@
 
     <main id="contenido">
       <!-- Portada -->
-      <section class="project-hero section-shell"><a class="project-breadcrumb" href="../otras-colaboraciones/">← Volver a otras colaboraciones</a><div class="project-hero-grid"><div><p class="eyebrow">Otras colaboraciones · Salud cardiovascular</p><h1>CORA</h1><p class="lead">Tu salud cardiovascular. Una aplicación móvil para prevenir enfermedades cardiovasculares: aprender sobre los factores de riesgo, registrar la presión arterial y sostener hábitos saludables, con contenidos elaborados por profesionales de la salud.</p></div><aside class="project-status"><div><span>Estado</span><strong>Prototipo funcional en validación</strong></div><div><span>Instituciones</span><strong>UNSAM · Hospital Mercante · CUSPIA</strong></div><div><span>Plataforma</span><strong>Android e iOS</strong></div></aside></div></section>
+      <section class="project-hero ac-hero"><div class="section-shell"><a class="project-breadcrumb" href="../otras-colaboraciones/">← Volver a otras colaboraciones</a><div class="project-hero-grid"><div class="ac-hero-copy"><p class="eyebrow">Otras colaboraciones · Salud cardiovascular</p><h1>CORA</h1><p class="lead">Tu salud cardiovascular. Una aplicación móvil para prevenir enfermedades cardiovasculares: aprender sobre los factores de riesgo, registrar la presión arterial y sostener hábitos saludables, con contenidos elaborados por profesionales de la salud.</p></div><aside class="project-status"><div><span>Estado</span><strong>Prototipo funcional en validación</strong></div><div><span>Instituciones</span><strong>UNSAM · Hospital Mercante · CUSPIA</strong></div><div><span>Plataforma</span><strong>Android e iOS</strong></div></aside></div></div></section>
 
       <!-- Por qué -->
       <section class="ac-section">
@@ -189,8 +218,8 @@
           <div class="ac-head"><div><p class="eyebrow">Por qué esta app</p><h2>Un problema frecuente y silencioso.</h2></div><div class="ac-narrative"><p class="big">Las enfermedades cardiovasculares son la principal causa de muerte en el mundo, y muchos de sus factores de riesgo no dan síntomas.</p><p>La presión alta puede pasar años sin detectarse. Conocerla, medirla y llevar ese registro a la consulta es un primer paso al alcance de cualquier persona con un teléfono.</p></div></div>
           <div class="ac-stats">
             <div class="ac-stat"><strong>18 M</strong><span>muertes por causas cardiovasculares cada año en el mundo.</span></div>
-            <div class="ac-stat"><strong>4 de 10</strong><span>personas adultas en Argentina tienen presión alta, y cerca de la mitad no lo sabe.</span></div>
-            <div class="ac-stat"><strong>130 mil</strong><span>accidentes cerebrovasculares por año en Argentina: uno cada cuatro minutos.</span></div>
+            <div class="ac-stat"><strong>4 de 10</strong><span>personas adultas en Argentina tienen presión alta, y cerca de la mitad no lo sabe.</span><img class="ac-stat-art" src="../../assets/cora/buttons/cora_mi_presion.png" alt="" aria-hidden="true" /></div>
+            <div class="ac-stat"><strong>130 mil</strong><span>accidentes cerebrovasculares por año en Argentina: uno cada cuatro minutos.</span><img class="ac-stat-art" src="../../assets/cora/buttons/cora_ejercicios.png" alt="" aria-hidden="true" /></div>
           </div>
           <p class="ac-note">Cifras de contexto citadas en la presentación del proyecto.</p>
         </div>
