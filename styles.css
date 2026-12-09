@@ -257,7 +257,7 @@ h3 { line-height: 1.2; }
 @media (max-width: 600px) {
   :root { --shell: calc(100% - 28px); }.section{padding-block:78px}.site-header{width:calc(100% - 28px);height:74px}.site-nav{top:73px}
   .brand-group { gap: 10px; }.brand-logo { width: 122px; height: 48px; }.up-brand { padding-left: 10px; }.up-brand img { width: 34px; height: 34px; }
-  h1{font-size:clamp(3rem,14vw,4.2rem)}h2{font-size:2.65rem}.hero{padding-top:55px}.hero-actions{align-items:flex-start;flex-direction:column;gap:20px}.field-figure{min-height:310px}.specimen{margin:12px}
+  h1{font-size:clamp(3rem,14vw,4.2rem)}h2{font-size:2.65rem}.hero{min-height:620px;padding-top:55px;overflow:hidden;isolation:isolate}.hero-copy{position:relative;z-index:2}.hero-actions{align-items:flex-start;flex-direction:column;gap:20px}.field-figure{position:absolute;z-index:0;inset:45px -22% 18px -22%;min-height:0;padding:0;pointer-events:none}.field-figure.reveal,.field-figure.reveal.visible{opacity:.1;transform:none}.brand-specimen img{width:min(132vw,560px);max-width:none;filter:none}.specimen{margin:0}
   .project-strip{padding-block:30px}.strip-grid{gap:12px 20px}.strip-grid a{font-size:1.25rem}
   .about-grid{gap:40px}.research-areas{grid-template-columns:1fr}.research-objectives{padding:28px 22px}
   .heading-row{gap:25px;margin-bottom:48px}.project-card{grid-template-columns:34px 1fr;gap:12px;padding:24px}.project-content ul{gap:5px}
