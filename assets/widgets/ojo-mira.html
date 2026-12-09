@@ -198,8 +198,19 @@
       eye.addEventListener('pointercancel', releasePointer);
       eye.setAttribute('role', 'link');
       eye.setAttribute('tabindex', '0');
-      eye.setAttribute('aria-label', 'Abrir el proyecto Herramientas de asistencia potenciadas');
+      eye.setAttribute('aria-label', 'Abrir el proyecto Sistema inteligente de adaptación visual dinámica para personas con pérdida de visión central');
       eye.style.cursor = 'pointer';
+      if (window.matchMedia('(max-width: 600px), (hover: none), (pointer: coarse)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let autoStart;
+        const animateEye = (time) => {
+          autoStart ||= time;
+          const phase = (time - autoStart) / 950;
+          iris.style.transform = `translate(${Math.sin(phase) * 13}px, ${Math.cos(phase * .72) * 8}px)`;
+          eye.classList.add('is-tracking');
+          requestAnimationFrame(animateEye);
+        };
+        requestAnimationFrame(animateEye);
+      }
       eye.addEventListener('click', () => { window.top.location.href = '../../proyectos/asistencia-visual/'; });
       eye.addEventListener('keydown', (event) => {
         if (event.key === 'Enter' || event.key === ' ') {

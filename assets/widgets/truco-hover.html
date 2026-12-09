@@ -132,6 +132,10 @@
     el.setAttribute('aria-label', 'Abrir el proyecto Estrategia y bluffing en Truco');
     el.addEventListener('click', function () { window.top.location.href = '../../proyectos/truco/'; });
     el.addEventListener('mouseleave', function () { el.classList.remove('activa'); });
+    if (window.matchMedia('(max-width: 600px), (hover: none), (pointer: coarse)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.classList.add('activa');
+      window.setInterval(function () { el.classList.toggle('activa'); }, 1700);
+    }
   });
 </script>
 <!-- ======================================================================== -->
