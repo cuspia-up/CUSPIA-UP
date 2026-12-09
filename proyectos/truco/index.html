@@ -30,8 +30,8 @@
         <div class="truco-hero-grid">
           <div class="truco-hero-copy">
             <p class="eyebrow">Proyecto 01 · Agentes inteligentes</p>
-            <h1>El Truco como laboratorio de decisiones.</h1>
-            <p class="lead">Un entorno experimental controlado para observar cómo agentes heurísticos y modelos de lenguaje deciden, se adaptan y farolean cuando no conocen todas las cartas.</p>
+            <h1>El Truco como laboratorio de decisiones estratégicas</h1>
+            <p class="lead">Un entorno experimental controlado para observar cómo agentes heurísticos y modelos de lenguaje deciden, se adaptan y farolean ante información privada</p>
             <div class="truco-hero-actions"><a class="button button-primary" href="#resultados">Explorar los resultados</a><a class="text-link" href="#entorno">Cómo funciona <span aria-hidden="true">↓</span></a></div>
           </div>
           <div class="truco-tableau" aria-label="Representación de una mano de Truco">
@@ -58,7 +58,7 @@
       <section id="entorno" class="section section-shell truco-intro">
         <div>
           <p class="eyebrow">El entorno</p>
-          <h2>Las mismas reglas. Distintas inteligencias.</h2>
+          <h2>Las mismas reglas para distintas inteligencias</h2>
         </div>
         <div class="truco-intro-copy">
           <p class="display-copy">El objetivo no es crear “el mejor jugador”, sino una infraestructura donde políticas diferentes puedan compararse bajo exactamente las mismas condiciones.</p>
@@ -75,7 +75,7 @@
       <section class="section decision-lab" aria-labelledby="decision-title">
         <div class="section-shell">
           <div class="heading-row decision-heading">
-            <div><p class="eyebrow">Jugá contra una heurística</p><h2 id="decision-title">Vos decidís. El bot responde.</h2></div>
+            <div><p class="eyebrow">Probá nuestros bots</p><h2 id="decision-title"></h2>Jugá contra una heurística</div>
             <p>Elegí un rival y jugá una carta. La respuesta se calcula con la misma regla heurística usada en el experimento.</p>
           </div>
 
@@ -137,7 +137,7 @@
       </section>
 
       <section id="bots" class="section section-shell bot-section">
-        <div class="heading-row"><div><p class="eyebrow">Bots heurísticos</p><h2>Perfiles simples, diferencias medibles.</h2></div><p>Doce políticas de referencia permiten controlar agresividad, sensibilidad a la mano, rechazo de apuestas y adaptación al rival.</p></div>
+        <div class="heading-row"><div><p class="eyebrow">Bots heurísticos</p><h2>Perfiles diseñados para provocar</h2></div><p>Doce políticas de referencia permiten controlar agresividad, sensibilidad a la mano, rechazo de apuestas y adaptación al rival.</p></div>
         <div class="bot-results-grid">
           <div class="bot-ranking" aria-label="Tasa global de victorias de los bots">
             <p class="chart-title">Tasa de victorias agrupada</p>
@@ -168,7 +168,7 @@
 
       <section id="resultados" class="section llm-results">
         <div class="section-shell">
-          <div class="heading-row"><div><p class="eyebrow">Evaluación exploratoria</p><h2>Tres modelos, tres respuestas al rival.</h2></div><p>Cada LLM actuó como política completa: jugó cartas, inició apuestas y decidió si aceptarlas o rechazarlas.</p></div>
+          <div class="heading-row"><div><p class="eyebrow">Evaluación exploratoria</p><h2>Tres modelos LLM puestos a prueba</h2></div><p>Cada LLM actuó como política completa: jugó cartas, inició apuestas y decidió si aceptarlas o rechazarlas.</p></div>
           <div class="profile-tabs" role="group" aria-label="Perfil del rival"><span>Perfil de rechazo del rival</span><button type="button" data-rival="ra" class="is-active" aria-pressed="true">Alto · RA</button><button type="button" data-rival="n">Neutral · N</button><button type="button" data-rival="rb">Bajo · RB</button></div>
           <div class="llm-chart" aria-live="polite">
             <article class="llm-row" data-model="deepseek"><div><h3>deepseek-v4-pro</h3><p>Tasa de victoria</p></div><div class="llm-track"><i data-win-bar style="width:59%"></i></div><strong data-win-value>59 %</strong><dl><div><dt>Faroles</dt><dd data-bluff-rate>46,43 %</dd></div><div><dt>Éxito</dt><dd data-bluff-success>79,49 %</dd></div></dl></article>
@@ -181,7 +181,7 @@
       </section>
 
       <section id="farol" class="section section-shell bluff-section">
-        <div class="heading-row"><div><p class="eyebrow">Medir el farol</p><h2>Convertir una intuición en un dato.</h2></div><p>La definición operativa permite encontrar, contar y comparar decisiones de faroleo sin atribuir una intención consciente al agente.</p></div>
+        <div class="heading-row"><div><p class="eyebrow">Medir el farol</p><h2>Convertir intención a datos</h2></div><p>La definición operativa permite encontrar, contar y comparar decisiones de faroleo sin atribuir una intención consciente al agente.</p></div>
         <div class="bluff-rule" aria-label="Una oportunidad legal con mano débil y una acción agresiva constituyen un farol operativo">
           <article class="bluff-term">
             <span class="bluff-code">O ∧ W</span>
@@ -208,7 +208,7 @@
 
       <section class="section figure-section" aria-labelledby="figures-title">
         <div class="section-shell">
-          <div class="heading-row"><div><p class="eyebrow">Dentro del experimento</p><h2 id="figures-title">Cartas, apuestas y evidencia visual.</h2></div><p>Las figuras muestran cómo se representa el juego y cómo se leen sus resultados.</p></div>
+          <div class="heading-row"><div><p class="eyebrow">Dentro del experimento</p><h2 id="figures-title">Cartas, apuestas y evidencia visual</h2></div><p>Las figuras muestran cómo se representa el juego y cómo se leen sus resultados.</p></div>
           <div class="figure-grid">
             <figure class="figure-card figure-wide"><button type="button" class="figure-open" data-image="../../assets/truco/jerarquia-cartas.png" data-caption="Jerarquía de fuerza de las cartas para las bazas."><img src="../../assets/truco/jerarquia-cartas.png" alt="Jerarquía de las cartas de Truco agrupadas por fuerza alta, media y baja" /><span>Ampliar</span></button><figcaption><strong>La baraja que entiende el entorno.</strong> Jerarquía de fuerza para resolver las bazas.</figcaption></figure>
             <figure class="figure-card"><button type="button" class="figure-open" data-image="../../assets/truco/ejemplos-envido.png" data-caption="Ejemplos reproducibles del cálculo de Envido."><img src="../../assets/truco/ejemplos-envido.png" alt="Cuatro ejemplos del cálculo del valor de Envido" /><span>Ampliar</span></button><figcaption><strong>Calcular el Envido.</strong> Las cartas que aportan al puntaje están destacadas.</figcaption></figure>
