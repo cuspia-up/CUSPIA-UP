@@ -15,7 +15,7 @@
       .ac-hero .project-breadcrumb { margin-bottom: 62px; }
       .ac-hero .project-hero-grid { grid-template-columns: 1fr; gap: 54px; }
       .ac-hero-copy { max-width: 720px; }
-      .ac-hero h1 { color: var(--ac-wine); font-size: clamp(4.8rem, 9vw, 8.5rem); line-height: .84; }
+      .ac-hero h1 { max-width: 830px; color: var(--ac-wine); font-size: clamp(3.7rem, 6vw, 6.3rem); line-height: .9; }
       .ac-hero .lead { max-width: 690px; color: #4d3f42; }
       .ac-hero .project-status { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 890px; padding: 10px; background: rgba(255,255,255,.66); border: 1px solid rgba(113,22,37,.1); border-radius: 22px; box-shadow: 0 22px 60px rgba(113,22,37,.09); backdrop-filter: blur(12px); }
       .ac-hero .project-status div { min-height: 94px; padding: 17px 19px; border-radius: 14px; background: rgba(255,255,255,.77); }
@@ -184,7 +184,7 @@
         .ac-hero::before { background-position: 69% center; opacity: .42; }
         .ac-hero::after { background: linear-gradient(90deg, rgba(255,248,243,.98), rgba(255,248,243,.9) 78%, rgba(255,248,243,.62)); }
         .ac-hero .project-breadcrumb { margin-bottom: 42px; }
-        .ac-hero h1 { font-size: clamp(4.4rem, 23vw, 6rem); }
+        .ac-hero h1 { font-size: clamp(3.2rem, 14vw, 4.35rem); }
         .ac-hero .project-status div { min-height: 0; }
         .ac-section { padding-block: 70px; }
         .ac-stats, .ac-sem, .ac-ethics, .ac-steps, .ac-stack, .ac-layers { grid-template-columns: 1fr; }
@@ -210,12 +210,12 @@
 
     <main id="contenido">
       <!-- Portada -->
-      <section class="project-hero ac-hero"><div class="section-shell"><a class="project-breadcrumb" href="../otras-colaboraciones/">← Volver a otras colaboraciones</a><div class="project-hero-grid"><div class="ac-hero-copy"><p class="eyebrow">Otras colaboraciones · Salud cardiovascular</p><h1>CORA</h1><p class="lead">Tu salud cardiovascular. Una aplicación móvil para prevenir enfermedades cardiovasculares: aprender sobre los factores de riesgo, registrar la presión arterial y sostener hábitos saludables, con contenidos elaborados por profesionales de la salud.</p></div><aside class="project-status"><div><span>Estado</span><strong>Prototipo funcional en validación</strong></div><div><span>Instituciones</span><strong>UNSAM · Hospital Mercante · CUSPIA</strong></div><div><span>Plataforma</span><strong>Android e iOS</strong></div></aside></div></div></section>
+      <section class="project-hero ac-hero"><div class="section-shell"><a class="project-breadcrumb" href="../otras-colaboraciones/">← Volver a otras colaboraciones</a><div class="project-hero-grid"><div class="ac-hero-copy"><p class="eyebrow">Otras colaboraciones · Salud cardiovascular</p><h1>CORA: tu aplicación de cuidado cardiovascular</h1><p class="lead">Una aplicación móvil para prevenir enfermedades cardiovasculares: aprender sobre los factores de riesgo, registrar la presión arterial y sostener hábitos saludables, con contenidos elaborados por profesionales de la salud.</p></div><aside class="project-status"><div><span>Estado</span><strong>Prototipo funcional en validación</strong></div><div><span>Instituciones</span><strong>UNSAM · Hospital Mercante · CUSPIA</strong></div><div><span>Plataforma</span><strong>Android e iOS</strong></div></aside></div></div></section>
 
       <!-- Por qué -->
       <section class="ac-section">
         <div class="section-shell">
-          <div class="ac-head"><div><p class="eyebrow">Por qué esta app</p><h2>Un problema frecuente y silencioso.</h2></div><div class="ac-narrative"><p class="big">Las enfermedades cardiovasculares son la principal causa de muerte en el mundo, y muchos de sus factores de riesgo no dan síntomas.</p><p>La presión alta puede pasar años sin detectarse. Conocerla, medirla y llevar ese registro a la consulta es un primer paso al alcance de cualquier persona con un teléfono.</p></div></div>
+          <div class="ac-head"><div><p class="eyebrow">Por qué esta app</p><h2>Un problema frecuente y silencioso</h2></div><div class="ac-narrative"><p class="big">Las enfermedades cardiovasculares son la principal causa de muerte en el mundo, y muchos de sus factores de riesgo no dan síntomas.</p><p>La presión alta puede pasar años sin detectarse. Conocerla, medirla y llevar ese registro a la consulta es un primer paso al alcance de cualquier persona con un teléfono.</p></div></div>
           <div class="ac-stats">
             <div class="ac-stat"><strong>18 M</strong><span>muertes por causas cardiovasculares cada año en el mundo.</span></div>
             <div class="ac-stat"><strong>4 de 10</strong><span>personas adultas en Argentina tienen presión alta, y cerca de la mitad no lo sabe.</span><img class="ac-stat-art" src="../../assets/cora/buttons/cora_mi_presion.png" alt="" aria-hidden="true" /></div>
@@ -228,7 +228,7 @@
       <!-- Tres ideas -->
       <section class="ac-section alt">
         <div class="section-shell">
-          <div class="ac-head"><div><p class="eyebrow">Cómo está pensada</p><h2>Tres principios de diseño.</h2></div><p>En salud, una app no puede improvisar. Por eso se separó con claridad quién escribe el contenido, quién toma las decisiones y qué hace la inteligencia artificial.</p></div>
+          <div class="ac-head"><div><p class="eyebrow">Cómo está pensada</p><h2>Tres principios de diseño</h2></div><p>En salud, una app no puede improvisar. Por eso se separó con claridad quién escribe el contenido, quién toma las decisiones y qué hace la inteligencia artificial.</p></div>
           <ol class="ac-ideas">
             <li><span>01</span><h3>El contenido lo escribe el equipo de salud</h3><p>Las recomendaciones de hábitos, ejercicios y alimentación salen de documentos elaborados por profesionales de cardiología, enfermería y nutrición, no de un modelo de lenguaje.</p></li>
             <li><span>02</span><h3>Las decisiones siguen reglas explícitas</h3><p>Qué plan de ejercicio proponer, qué hábito priorizar o qué color mostrar en el semáforo: todo responde a reglas escritas, auditables y fáciles de ajustar con el equipo.</p></li>
@@ -240,7 +240,7 @@
       <!-- Recorrido -->
       <section class="ac-section" id="recorrido">
         <div class="section-shell">
-          <div class="ac-head"><div><p class="eyebrow">Recorrido</p><h2>Qué se puede hacer con la app.</h2></div><p>Cualquier persona puede entrar sin cuenta y leer las guías. Con una cuenta, la app arma un plan personalizado. Elegí una sección para ver la pantalla real de la app.</p></div>
+          <div class="ac-head"><div><p class="eyebrow">Recorrido</p><h2>Qué se puede hacer con la app</h2></div><p>Cualquier persona puede entrar sin cuenta y leer las guías. Con una cuenta, la app arma un plan personalizado. Elegí una sección para ver la pantalla real de la app.</p></div>
           <div class="ac-tour">
             <div>
               <div class="ac-tabs" role="tablist" aria-label="Secciones de la app">
@@ -303,7 +303,7 @@
       <!-- Semáforo -->
       <section class="ac-section alt" id="semaforo">
         <div class="section-shell">
-          <div class="ac-head"><div><p class="eyebrow">Probalo</p><h2>El semáforo de la presión.</h2></div><p>Mové los controles para ver cómo CORA clasifica una medición y qué mensaje muestra. Manda el valor más alto: si la sistólica está bien pero la diastólica está elevada, el resultado es «elevado». Esta demostración no guarda ni envía ningún dato.</p></div>
+          <div class="ac-head"><div><p class="eyebrow">Probalo</p><h2>El semáforo de la presión</h2></div><p>Mové los controles para ver cómo CORA clasifica una medición y qué mensaje muestra. Manda el valor más alto: si la sistólica está bien pero la diastólica está elevada, el resultado es «elevado». Esta demostración no guarda ni envía ningún dato.</p></div>
           <div class="ac-sem">
             <div>
               <div class="ac-field"><label for="sys">Presión sistólica (la «máxima») <output id="sysOut" for="sys">124<small>mmHg</small></output></label><input class="ac-range" type="range" id="sys" min="80" max="230" value="124" /><div class="ac-scale"><span>80</span><span>230</span></div></div>
@@ -323,7 +323,7 @@
       <!-- Asistente -->
       <section class="ac-section" id="asistente">
         <div class="section-shell">
-          <div class="ac-head"><div><p class="eyebrow">Asistente</p><h2>Responde con las guías, o no responde.</h2></div><p>La app incluye un asistente para consultas educativas. Busca la respuesta en los documentos aprobados por el equipo de salud y cita de dónde la sacó. Elegí una pregunta para ver cómo responde en cada caso.</p></div>
+          <div class="ac-head"><div><p class="eyebrow">Asistente</p><h2>Responde con las guías, o no responde</h2></div><p>La app incluye un asistente para consultas educativas. Busca la respuesta en los documentos aprobados por el equipo de salud y cita de dónde la sacó. Elegí una pregunta para ver cómo responde en cada caso.</p></div>
           <div class="ac-assist">
             <div class="ac-qs" id="qs">
               <button class="ac-q" type="button" data-k="fumar">¿Cómo puedo dejar de fumar? <small>Responde</small></button>
@@ -375,7 +375,7 @@
       <!-- Metodología -->
       <section class="ac-section" id="metodo">
         <div class="section-shell">
-          <div class="ac-head"><div><p class="eyebrow">Cómo se construye</p><h2>Del consultorio al teléfono.</h2></div><p>La app se diseña junto con quienes atienden a los pacientes, y cada etapa se evalúa antes de llegar a las personas usuarias.</p></div>
+          <div class="ac-head"><div><p class="eyebrow">Cómo se construye</p><h2>Del consultorio al teléfono</h2></div><p>La app se diseña junto con quienes atienden a los pacientes, y cada etapa se evalúa antes de llegar a las personas usuarias.</p></div>
           <ol class="ac-steps">
             <li class="ac-step"><span>01</span><h3>Relevamiento y contenidos</h3><p>Entrevistas y documentos de cardiología, enfermería y nutrición que definen qué dice la app.</p><span class="ac-badge done">Realizado</span></li>
             <li class="ac-step"><span>02</span><h3>Prototipo funcional</h3><p>Desarrollo iterativo de la app, el servidor y el asistente, con criterios de accesibilidad para personas mayores.</p><span class="ac-badge now">En curso</span></li>
@@ -395,7 +395,7 @@
       <!-- Ética -->
       <section class="ac-section alt" id="etica">
         <div class="section-shell">
-          <div class="ac-head"><div><p class="eyebrow">Marco ético</p><h2>Datos de salud, con cuidado.</h2></div><p>La app maneja información sensible. Su diseño parte de la normativa argentina y de recolectar solo los datos necesarios.</p></div>
+          <div class="ac-head"><div><p class="eyebrow">Marco ético</p><h2>Datos de salud, con cuidado</h2></div><p>La app maneja información sensible. Su diseño parte de la normativa argentina y de recolectar solo los datos necesarios.</p></div>
           <div class="ac-ethics">
             <div><strong>Consentimiento informado</strong><p>Antes de usar la app, en lenguaje claro y revocable en cualquier momento, sin consecuencias.</p></div>
             <div><strong>Protección de datos personales</strong><p>Conforme a la Ley 25.326: anonimización, minimización de datos y uso solo con fines sanitarios y académicos, nunca comerciales.</p></div>
