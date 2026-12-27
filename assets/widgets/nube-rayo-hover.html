@@ -37,7 +37,7 @@
   </button>
   <script>
     const weather=document.querySelector('.weather');
-    weather.addEventListener('click',()=>{window.top.location.href='../../proyectos/otras-colaboraciones/'});
+    weather.addEventListener('click',()=>{window.top.location.href='../../proyectos/otras-colaboraciones/' + (new URLSearchParams(location.search).get('lang') === 'en' ? '?lang=en' : '')});
     if(matchMedia('(max-width:600px),(hover:none),(pointer:coarse)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){weather.classList.add('active');}
   </script>
 </body>

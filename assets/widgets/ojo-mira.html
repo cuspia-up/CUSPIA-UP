@@ -211,11 +211,12 @@
         };
         requestAnimationFrame(animateEye);
       }
-      eye.addEventListener('click', () => { window.top.location.href = '../../proyectos/asistencia-visual/'; });
+      const projectUrl = '../../proyectos/asistencia-visual/' + (new URLSearchParams(location.search).get('lang') === 'en' ? '?lang=en' : '');
+      eye.addEventListener('click', () => { window.top.location.href = projectUrl; });
       eye.addEventListener('keydown', (event) => {
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
-          window.top.location.href = '../../proyectos/asistencia-visual/';
+          window.top.location.href = projectUrl;
         }
       });
     </script>

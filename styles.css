@@ -583,3 +583,6 @@ h3 { line-height: 1.2; }
   .publication-card { padding: 28px 20px; }
   .publication-card dl { grid-template-columns: 1fr; }
 }
+.language-switch { display:flex; gap:8px; align-items:center; flex-shrink:0; font-size:.76rem; font-weight:700; }
+.language-switch a { color:var(--ink); padding:6px 3px; text-decoration:none; }
+.language-switch a[aria-current="true"] { border-bottom:2px solid var(--saffron); }
