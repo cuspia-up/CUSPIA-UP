@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="App Cardio, iniciativa interdisciplinaria de salud digital y cuidado cardiovascular." />
-    <meta http-equiv="refresh" content="0; url=../cora/" />
+    <script>location.replace('../cora/' + (new URLSearchParams(location.search).get('lang') === 'en' ? '?lang=en' : ''));</script>
+    <noscript><meta http-equiv="refresh" content="0; url=../cora/" /></noscript>
     <link rel="canonical" href="../cora/" />
     <title>App Cardio | CUSPIA UP</title>
   </head>
