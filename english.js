@@ -436,18 +436,59 @@ Inteligencia artificial en acción|Artificial intelligence in action
 Truco argentino como laboratorio de IA|Argentine Truco as an AI laboratory
 IA en salud cardiovascular|AI in cardiovascular health
 Continuar a App Cardio|Continue to App Cardio
+Historial del partido|Match history
+Inicio|Start
+Final|End
+◀ Anterior|◀ Previous
+▶ Reproducir|▶ Play
+Siguiente ▶|Next ▶
+❚❚ Pausar|❚❚ Pause
+Reparto inicial|Initial deal
+Partido finalizado|Match finished
+Sin cartas|No cards
+Quiere|Accept
+No quiere|Reject
+quiere|Accept
+no quiere|Reject
+Quiere el envido|Accepts Envido
+Quiere el truco|Accepts Truco
+No quiere el envido|Rejects Envido
+No quiere el truco|Rejects Truco
+Quiere y canta retruco|Accepts and calls Retruco
+Quiere y canta vale cuatro|Accepts and calls Vale Cuatro
+quiere y canta retruco|Accepts and calls Retruco
+quiere y canta vale cuatro|Accepts and calls Vale Cuatro
+Nube y rayo · Hover|Cloud and lightning · Hover
+Nube con un rayo animado|Cloud with animated lightning
+Ojo CUSPIA — estudio interactivo|CUSPIA eye — interactive study
+Ojo abstracto azul tinta que sigue suavemente el puntero|Abstract ink-blue eye that smoothly follows the pointer
+Truco — animación al pasar el mouse|Truco — hover animation
+Hospital Zonal General Gobernador Mercante|Governor Mercante General Hospital
+Hospital Mercante|Mercante Hospital
 `.trim().split('\n').map(line => line.split('|')));
 
 function translateValue(value) {
   const trimmed = value.trim();
   let translated = translations.get(trimmed);
+  if (translated === undefined && trimmed.includes(' · Fold: ')) translated = trimmed.replace(/adaptativo/g, 'adaptive').replace(/sin perfil fijo/g, 'no fixed profile');
   if (translated === undefined && trimmed.includes(' | ')) {
     translated = trimmed.split(' | ').map(part => translations.get(part) ?? part).join(' | ');
   }
-  if (translated === undefined && trimmed.startsWith('Retrato de ')) translated = 'Portrait of ' + trimmed.slice(11);
+  if (translated === undefined && trimmed.startsWith('Retrato de ')) translated = 'Portrait of ' + trimmed.slice('Retrato de '.length);
   if (translated === undefined && trimmed.startsWith('Jugar ')) translated = 'Play ' + translateValue(trimmed.slice(6));
   if (translated === undefined) {
     const patterns = [
+      [/^Adaptive Bluff vs Sensitive HF · semilla (\d+)$/, (_, seed) => 'Adaptive Bluff vs Sensitive HF · seed ' + seed],
+      [/^Semilla (\d+) · a (\d+)$/, (_, seed, target) => 'Seed ' + seed + ' · to ' + target + ' points'],
+      [/^Baza (\d+) · (.+) es mano$/, (_, trick, player) => 'Trick ' + trick + ' · ' + player + ' leads'],
+      [/^Baza (\d+)$/, (_, trick) => 'Trick ' + trick],
+      [/^(.+) · MANO$/, (_, player) => player + ' · LEADS'],
+      [/^Gana (.+)$/, (_, player) => player + ' wins'],
+      [/^Ganador: (.+)$/, (_, result) => 'Winner: ' + result],
+      [/^Reparto de mano (\d+)$/, (_, hand) => 'Deal for hand ' + hand],
+      [/^Canta (.+)$/, (_, call) => 'Calls ' + call],
+      [/^(Juega )?(\d+) de (espadas?|bastos?|oros?|copas?)$/, (_, play, rank, suit) => (play ? 'Plays ' : '') + rank + ' of ' + ({espada:'swords', espadas:'swords', basto:'clubs', bastos:'clubs', oro:'coins', oros:'coins', copa:'cups', copas:'cups'})[suit]],
+      [/^([+−-]?\d+),(\d+)(\s*%)?$/, (_, whole, fraction, percent) => whole + '.' + fraction + (percent || '')],
       [/^No intenta superar (.+); su regla selecciona siempre la carta más débil disponible\.$/, (_, card) => 'It does not attempt to beat ' + translateValue(card) + '; its rule always selects the weakest available card.'],
       [/^(.+) es la carta de menor jerarquía que todavía supera tu (.+)\.$/, (_, bot, player) => translateValue(bot) + ' is the lowest-ranking card that still beats your ' + translateValue(player) + '.'],
       [/^La continuación económica responde con (.+): es la opción más barata que gana la baza\.$/, (_, card) => 'The economical continuation responds with ' + translateValue(card) + ': the lowest-cost option that wins the trick.']

@@ -586,3 +586,4 @@ h3 { line-height: 1.2; }
 .language-switch { display:flex; gap:8px; align-items:center; flex-shrink:0; font-size:.76rem; font-weight:700; }
 .language-switch a { color:var(--ink); padding:6px 3px; text-decoration:none; }
 .language-switch a[aria-current="true"] { border-bottom:2px solid var(--saffron); }
+html[lang="en"] .publication-title-en { display:none; }
